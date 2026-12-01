@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { home as copy, technology } from "@/i18n/dictionaries/id";
-import { Icon, IconBadge } from "@/components/ui/icon";
+import { ecosystemIcons, Icon, IconBadge } from "@/components/ui/public-icon";
 
 const ecosystems = [
   { name: "Technology", href: "/technology", key: "technology", services: technology.services.map(service => [service[1], `/technology#${service[0]}`]) },
@@ -25,13 +25,12 @@ export function EcosystemOverview() {
           <span className="scene-label label-technology"><i />Technology<span>01</span></span>
           <span className="scene-label label-creative"><i />Creative<span>02</span></span>
           <span className="scene-label label-business"><i />Business<span>03</span></span>
-          <span className="scene-caption">TELLU — {copy.sceneCaption}</span>
         </div>
         <div className="story-steps">
           {ecosystems.map((ecosystem, index) => (
             <article key={ecosystem.key} data-ecosystem={ecosystem.key} className={`story-step ecosystem-${ecosystem.key}`}>
               <div data-story-copy>
-                <p className="story-number"><IconBadge name={(["browser", "palette", "app"] as const)[index]} tone={ecosystem.key} /><span>0{index + 1} / {copy.storyLabels[index]}</span></p>
+                <p className="story-number"><IconBadge name={ecosystemIcons[ecosystem.key]} tone={ecosystem.key} /><span>0{index + 1} / {copy.storyLabels[index]}</span></p>
                 <h3 className="display"><Link href={ecosystem.href}>{ecosystem.name}</Link></h3>
                 <p className="story-description">{copy.overviewDescriptions[index]}</p>
                 <ul className="story-services">{ecosystem.services.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>

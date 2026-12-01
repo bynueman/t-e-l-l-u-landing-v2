@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@phosphor-icons/react": "^2.1.10",
     "@tiptap/extension-image": "^3.35.0",
     "@tiptap/extension-table": "^3.35.0",
     "@tiptap/pm": "^3.35.0",

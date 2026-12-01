@@ -75,7 +75,7 @@ export default async function AdminDashboardPage() {
         </div>
       </section>
 
-      <div className={`grid gap-6 ${canViewActivity(user.role) ? "lg:grid-cols-12" : ""}`}>
+      <div className={`grid grid-cols-1 gap-6 ${canViewActivity(user.role) ? "lg:grid-cols-12" : ""}`}>
         {/* Recent Articles */}
         <section
           aria-labelledby="recent-posts-heading"
@@ -154,8 +154,8 @@ export default async function AdminDashboardPage() {
             ) : (
               <ul className="divide-y divide-[#e6e4dc]">
                 {recentActivity.map((act) => (
-                  <li key={act.id} className="px-5 py-3 text-xs">
-                    <div className="flex items-center justify-between gap-2">
+                  <li key={act.id} className="px-5 py-3 text-xs [overflow-wrap:anywhere]">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                       <span className="font-semibold text-[#20211f]">{act.action}</span>
                       <span className="text-[#666961]">{formatJakartaDateTime(act.created_at)}</span>
                     </div>

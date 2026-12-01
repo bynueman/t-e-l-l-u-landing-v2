@@ -8,7 +8,7 @@
 }
 
 .tech-page h2 {
-  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-size: clamp(2rem, 3.9vw, 3.25rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -23,6 +23,10 @@
 
 .tech-page p {
   line-height: 1.75;
+}
+
+.tech-page .section-space {
+  padding-block: clamp(3.5rem, 6.5vw, 6.5rem);
 }
 
 /* Ensure clean scroll landing below floating header */
@@ -43,436 +47,236 @@
   scroll-margin-top: 6.5rem;
 }
 
-/* --------------------------------------------------------------------------
-   01. Hero Section (Clean & Focused)
-   -------------------------------------------------------------------------- */
+/* Portfolio hero */
 .tech-hero {
-  position: relative;
-  isolation: isolate;
-  padding-top: clamp(8rem, 13vw, 10.5rem);
-  padding-bottom: 4rem;
-}
-
-.tech-hero-accent {
-  position: absolute;
-  width: clamp(40px, 4.5vw, 55px);
-  right: 6%;
-  top: 7rem;
-  opacity: 0.22;
-  z-index: 0;
-  pointer-events: auto;
-}
-
-.tech-hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 3.5rem;
-  align-items: center;
-  position: relative;
-  z-index: 1;
+  padding-block: clamp(7.5rem, 9.25vw, 9.5rem) 1.5rem;
+  text-align: center;
 }
 
 .tech-hero-title {
-  font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+  max-width: 17ch;
+  margin: 0 auto;
+  font-size: clamp(2.4rem, 5.5vw, 4.75rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  max-width: 34rem;
+  letter-spacing: -0.063em;
+  line-height: 0.99;
   text-wrap: balance;
-  margin-bottom: 1.5rem;
 }
 
-.tech-hero-description {
-  font-size: 1.15rem;
-  color: var(--muted, #5e6257);
-  max-width: 32rem;
-  line-height: 1.7;
-  margin-bottom: 2.25rem;
+.tech-hero .tech-hero-description {
+  max-width: 64ch;
+  margin: 1rem auto 0;
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
+.tech-hero-capabilities,
 .tech-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
-}
-
-/* Hero Showcase: 3D Desktop Monitor Portfolio Slideshow */
-.tech-hero-visual {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-}
-
-.tech-monitor-stage {
-  position: relative;
-  perspective: 1400px;
-  padding-inline: 0.25rem;
-  padding-top: 0.25rem;
-}
-
-.tech-monitor-3d {
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateY(-8deg) rotateX(2.5deg);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.tech-hero-visual:hover .tech-monitor-3d {
-  transform: rotateY(-3deg) rotateX(1deg) translateY(-4px);
-}
-
-/* Extruded right-side aluminum chassis edge for real 3D depth */
-.tech-monitor-depth {
-  position: absolute;
-  top: 4px;
-  right: -9px;
-  bottom: 66px;
-  width: 14px;
-  border-radius: 0 1rem 1rem 0;
-  background: linear-gradient(180deg, #4c4e49 0%, #2a2c28 55%, #8f9189 100%);
-  transform: translateZ(-8px) rotateY(14deg);
-  box-shadow: 4px 10px 24px rgba(32, 33, 31, 0.16);
-  pointer-events: none;
-}
-
-.tech-monitor-chassis {
-  position: relative;
-  z-index: 2;
-  border-radius: 1.15rem;
-  padding: 0.55rem 0.65rem 0;
-  background: linear-gradient(165deg, #2b2d29 0%, #1b1d19 68%, #151713 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 28px 58px -22px rgba(27, 29, 25, 0.34),
-    0 8px 20px -8px rgba(27, 29, 25, 0.18);
-  overflow: hidden;
-}
-
-.tech-monitor-bezel-top {
-  display: flex;
   justify-content: center;
-  align-items: center;
-  padding-bottom: 0.42rem;
 }
 
-.tech-monitor-camera {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #556173 0%, #111311 70%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+.tech-hero-capabilities {
+  gap: 0.5rem 1.375rem;
+  margin: 1.125rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  list-style: none;
 }
 
-.tech-monitor-display {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.55rem;
-  background-color: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.5);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.tech-monitor-glass-sheen {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(
-    122deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 32%,
-    transparent 52%
-  );
-  pointer-events: none;
-}
-
-.tech-monitor-chin {
-  position: relative;
-  height: 1.55rem;
-  margin-inline: -0.65rem;
-  margin-top: 0.5rem;
-  padding-inline: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, #e3e2da 0%, #cecdc4 52%, #b9b8af 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.12);
-}
-
-.tech-monitor-chin-led {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #8f9288;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
-}
-
-.tech-monitor-stand {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-}
-
-.tech-monitor-neck {
-  width: clamp(4.4rem, 15%, 5.5rem);
-  height: 2.35rem;
-  background: linear-gradient(
-    90deg,
-    #9fa098 0%,
-    #e8e7e0 26%,
-    #f6f5ef 48%,
-    #d2d1c9 78%,
-    #8e9088 100%
-  );
-  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
-  box-shadow:
-    inset 0 8px 12px -6px rgba(27, 29, 25, 0.42),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.5);
-}
-
-.tech-monitor-base {
-  position: relative;
-  width: clamp(9.5rem, 36%, 12.5rem);
-  height: 0.95rem;
-  margin-top: -1px;
-  background: linear-gradient(180deg, #ecebe4 0%, #d4d3cb 65%, #bab9b0 100%);
-  clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 8px 16px -6px rgba(32, 33, 31, 0.22);
-}
-
-.tech-monitor-base-lip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #8b8c84 0%, #b7b6ae 50%, #7d7e76 100%);
-}
-
-.tech-monitor-shadow {
-  width: 78%;
-  height: 16px;
-  margin: -3px auto 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(32, 33, 31, 0.24) 0%,
-    rgba(32, 33, 31, 0.08) 55%,
-    transparent 78%
-  );
-  filter: blur(5px);
-  pointer-events: none;
-}
-
-.tech-hero-browser-chrome {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 0.85rem;
-  background-color: #f7f6f1;
-  border-bottom: 1px solid #e7e6de;
-}
-
-.tech-browser-dots {
-  display: flex;
-  gap: 6px;
-}
-.tech-browser-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ce7669;
-}
-.tech-browser-dots i:nth-child(2) { background: #d2b45b; }
-.tech-browser-dots i:nth-child(3) { background: #86a47e; }
-
-.tech-browser-url-link {
-  flex: 1;
+.tech-hero-capabilities li,
+.tech-hero-text-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  color: var(--muted, #5e6257);
-  background: #ffffff;
-  padding: 0.25rem 0.75rem;
-  border-radius: 0.4rem;
-  border: 1px solid #e2e1d7;
-  max-width: 18rem;
-  margin-inline: auto;
-  text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-.tech-browser-url-link:hover {
-  color: #a44a00;
-  border-color: #fed7aa;
-}
-
-.tech-browser-lock-icon {
-  opacity: 0.75;
-  color: #65a30d;
-}
-
-.tech-browser-url {
-  font-weight: 500;
-  color: var(--foreground, #20211f);
-}
-
-.tech-browser-external-icon {
-  opacity: 0.55;
-  font-size: 0.65rem;
-}
-
-.tech-hero-browser-screen {
-  position: relative;
-  background-color: #f1f0e9;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.tech-hero-slide-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 550ms cubic-bezier(0.4, 0, 0.2, 1), visibility 550ms;
-  pointer-events: none;
-}
-
-.tech-hero-slide-layer.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  z-index: 2;
-}
-
-.tech-hero-browser-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-}
-
-/* Slideshow Bar (Dots & Caption) */
-.tech-hero-slideshow-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.9rem;
-  padding: 0.5rem 0.95rem;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-}
-
-.tech-hero-dots {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.tech-hero-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background-color: #cfceca;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: width 0.3s ease, background-color 0.3s ease;
-}
-.tech-hero-dot:hover {
-  background-color: #92918b;
-}
-.tech-hero-dot.active {
-  width: 22px;
-  background-color: #a44a00;
-}
-
-.tech-hero-caption {
-  display: flex;
-  align-items: center;
   gap: 0.45rem;
-  font-size: 0.78rem;
-  color: var(--muted, #5e6257);
+}
+
+.tech-hero-capabilities .icon,
+.tech-hero-text-link .icon {
+  color: #a44a00;
+}
+
+.tech-hero-actions {
+  gap: 0.3rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.tech-hero-actions .button-primary {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.125rem;
+}
+
+.tech-hero-text-link {
+  min-height: 2.75rem;
+  font-weight: 650;
+  text-underline-offset: 0.25em;
+}
+
+.tech-hero-text-link:hover {
+  text-decoration: underline;
+}
+
+.tech-hero-gallery {
+  position: relative;
+  margin-top: 1.125rem;
+}
+
+.tech-hero-gallery:focus-visible {
+  outline: 2px dashed #a44a00;
+  outline-offset: -4px;
+}
+
+.tech-hero-motion {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: var(--page-gutter);
+  min-height: 44px;
+  padding-inline: 0.65rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.tech-hero-motion:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.tech-hero-caption-title {
-  font-weight: 600;
-  color: var(--foreground, #20211f);
+.tech-hero-viewport {
+  --preview-width: min(30vw, 30rem);
+  --panel-gap: clamp(1.1rem, 2.8vw, 3rem);
+  --ring-radius: calc((var(--preview-width) + var(--panel-gap)) / (2 * tan(var(--ring-step) / 2)));
+  --orbit-tilt: -5.6deg;
+  --orbit-lift: calc(var(--preview-width) * -0.155);
+  position: relative;
+  width: min(100%, 110rem);
+  height: calc(var(--preview-width) * 0.75 + 2.25rem);
+  margin-inline: auto;
+  overflow: clip;
+  perspective: clamp(44rem, 100vw, 102rem);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
 }
 
-.tech-hero-caption-cat {
-  color: #5e6257;
+.tech-hero-viewport[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.tech-hero-track,
+.tech-hero-orbit,
+.tech-hero-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.tech-hero-orbit {
+  transform: translate3d(0, var(--orbit-lift), calc(-1 * var(--ring-radius))) rotateX(var(--orbit-tilt));
+}
+
+.tech-hero-preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--preview-width);
+  aspect-ratio: 16 / 9;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateY(var(--panel-angle)) translateZ(var(--ring-radius));
+}
+
+.tech-hero-panel-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.tech-hero-panel-front {
+  transform: translateZ(0.5px);
+  box-shadow: 0 5px 16px rgba(35, 29, 19, 0.12);
+}
+
+.tech-hero-panel-back {
+  transform: rotateY(180deg) translateZ(0.5px);
+  background: var(--background-subtle);
+}
+
+.tech-hero-panel-back img {
+  opacity: 0.27;
+}
+
+.tech-hero-preview img {
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
 }
 
 @media (max-width: 1024px) {
-  .tech-monitor-3d {
-    transform: rotateY(-4deg) rotateX(2deg);
-  }
-  .tech-monitor-depth {
-    right: -6px;
-    width: 10px;
+  .tech-hero-viewport {
+    --preview-width: clamp(15rem, 31vw, 19.5rem);
+    --panel-gap: clamp(1rem, 2.8vw, 1.85rem);
+    --orbit-tilt: -5.5deg;
+    --orbit-lift: calc(var(--preview-width) * -0.15);
   }
 }
 
 @media (max-width: 640px) {
-  .tech-monitor-stage {
-    padding-inline: 0;
+  .tech-hero {
+    padding-block: 6.375rem 0.75rem;
   }
-  .tech-monitor-3d {
-    transform: rotateY(0deg) rotateX(2deg);
-  }
-  .tech-hero-visual:hover .tech-monitor-3d {
-    transform: none;
-  }
-  .tech-monitor-depth {
-    display: none;
-  }
-  .tech-monitor-chassis {
-    border-radius: 0.9rem;
-    padding: 0.4rem 0.45rem 0;
-  }
-  .tech-monitor-chin {
-    height: 1.2rem;
-    margin-inline: -0.45rem;
-    margin-top: 0.4rem;
-  }
-  .tech-monitor-neck {
-    height: 1.65rem;
-  }
-  .tech-hero-slideshow-bar {
-    flex-wrap: wrap;
-    justify-content: center;
-    border-radius: 1rem;
-    padding: 0.65rem 0.85rem;
-  }
-  .tech-hero-caption {
-    width: 100%;
-    justify-content: center;
-    font-size: 0.72rem;
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .tech-hero-slide-layer {
-    transition: none !important;
+  .tech-hero-title {
+    max-width: 15ch;
+    font-size: clamp(2.25rem, 9vw, 3.5rem);
+  }
+
+  .tech-hero .tech-hero-description {
+    max-width: 36ch;
+  }
+
+  .tech-hero-capabilities {
+    max-width: 25rem;
+    margin-inline: auto;
+    gap: 0.5rem 0.875rem;
+    font-size: 0.75rem;
+  }
+
+  .tech-hero-actions {
+    gap: 0.2rem 0.875rem;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .tech-hero-gallery {
+    margin-top: 0.5rem;
+  }
+
+  .tech-hero-viewport {
+    --preview-width: min(72vw, 19.5rem);
+    --panel-gap: 0.85rem;
+    --orbit-tilt: -6.8deg;
+    --orbit-lift: calc(var(--preview-width) * -0.185);
+    height: calc(var(--preview-width) * 0.75 + 2.125rem);
+    perspective: clamp(39rem, 150vw, 54rem);
   }
 }
 
@@ -480,23 +284,8 @@
    02. Tech Stack Strip (Calm, Scannable Grid)
    -------------------------------------------------------------------------- */
 .tech-stack-section {
-  padding-block: 2.75rem;
-  border-bottom: 1px solid var(--line, #e2e1d7);
-}
-
-.tech-stack-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.tech-stack-heading {
-  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--muted, #5e6257);
-  text-align: center;
+  padding-block: 1.45rem 1.8rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .tech-stack-grid {
@@ -506,30 +295,20 @@
   gap: 0.75rem;
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 auto;
   max-width: 62rem;
 }
 
 .tech-marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.5rem 1.05rem;
-  background-color: #ffffff;
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 999px;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  user-select: none;
-}
-.tech-marquee-item:hover {
-  border-color: #c25700;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(238, 150, 30, 0.12);
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
 }
 
 .tech-logo-box {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -547,21 +326,16 @@
   filter: grayscale(0%);
 }
 
-.tech-logo-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--foreground, #20211f);
-}
-
 /* --------------------------------------------------------------------------
    03. Services Overview (Bento Grid)
    -------------------------------------------------------------------------- */
 .tech-section-heading {
   max-width: 46rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: clamp(1.65rem, 3.5vw, 3rem);
 }
 .tech-section-heading h2 {
-  margin-top: 0.75rem;
+  margin-top: 0;
+  text-wrap: balance;
 }
 .tech-section-heading > p:last-child {
   margin-top: 1rem;
@@ -572,32 +346,22 @@
 
 .tech-bento-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4.5vw, 4rem);
 }
 
 .tech-bento-card {
-  background-color: #ffffff;
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 1.25rem;
-  padding: 2.25rem;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-.tech-bento-card:hover {
-  border-color: #d1b199;
-  box-shadow: 0 12px 30px -10px rgba(164, 74, 0, 0.08);
-  transform: translateY(-2px);
+  border-top: 1px solid var(--line);
+  padding-block-start: clamp(1.125rem, 2.1vw, 1.75rem);
 }
 
 .tech-bento-featured {
-  grid-column: span 7;
-  background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
-  border-color: #dedbd0;
+  grid-column: span 6;
 }
 .tech-bento-revamp {
-  grid-column: span 5;
+  grid-column: span 6;
 }
 .tech-bento-grid > .tech-bento-card:nth-child(3) {
   grid-column: span 6;
@@ -617,10 +381,6 @@
   font-size: 0.85rem;
   font-weight: 650;
   color: #a44a00;
-  background: #fdfbf7;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid #eddcd0;
-  border-radius: 999px;
 }
 
 .tech-bento-body h3 {
@@ -677,24 +437,10 @@
 }
 
 .tech-type-card {
-  background: #ffffff;
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 1.15rem;
-  padding: 2rem;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-.tech-type-card:hover {
-  transform: translateY(-3px);
-  border-color: #d1b199;
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0 0.5rem;
 }
 
-.tech-type-tagline {
-  font-size: 0.72rem;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted, #5e6257);
-}
 
 .tech-type-header h3 {
   font-size: 1.3rem;
@@ -743,8 +489,8 @@
    05. Selected Work & Portfolio Explorer (Clean & Uncluttered)
    -------------------------------------------------------------------------- */
 .tech-work {
-  background: #f5f4ed;
-  border-block: 1px solid var(--line, #e2e1d7);
+  background: var(--background-subtle);
+  border-block: 1px solid var(--line);
 }
 
 .tech-explorer {
@@ -910,7 +656,7 @@
 
 .tech-project-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
@@ -918,14 +664,10 @@
 .tech-project-card {
   min-width: 0;
   display: block;
-  overflow: hidden;
-  border: 1px solid #e2e1d7;
-  border-radius: 0.95rem;
-  background: #ffffff;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.2s ease;
 }
 .tech-project-card:hover {
-  transform: translateY(-3px);
   border-color: #a44a00;
 }
 .tech-project-card img {
@@ -933,14 +675,13 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-bottom: 1px solid #e2e1d7;
+  border-radius: 0.55rem;
 }
 .tech-project-card > div {
-  padding: 1rem;
+  padding: 0.8rem 0;
 }
-.tech-project-card .eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+.tech-project-category {
+  font-size: 0.78rem;
   color: var(--muted, #5e6257);
 }
 .tech-project-card h4 {
@@ -954,210 +695,316 @@
 .tech-project-card h4 span {
   color: #a44a00;
 }
-.tech-project-card p:last-child {
-  font-size: 0.8rem;
-  color: var(--muted, #5e6257);
-}
 
 /* --------------------------------------------------------------------------
    06. Website Pricing & Comparison
    -------------------------------------------------------------------------- */
-.tech-pricing-toggle-wrap {
-  margin-top: 1.75rem;
+.tech-pricing-section {
+  border-top: 1px solid var(--line);
+  background: var(--surface-warm);
+}
+
+.tech-pricing-intro {
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.tech-pricing-intro h2 {
+  text-wrap: balance;
+}
+
+.tech-pricing-intro p {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  text-wrap: balance;
 }
 
 .tech-pricing-toggle {
-  display: inline-flex;
-  padding: 0.35rem;
-  background-color: #f3f2eb;
-  border: 1px solid #dfded5;
-  border-radius: 999px;
-  gap: 0.35rem;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.75rem auto 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .tech-toggle-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.65rem 1.75rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
+  min-height: 48px;
+  padding: 0.65rem clamp(0.65rem, 2.5vw, 1.65rem);
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
   font-weight: 650;
-  color: var(--muted, #5e6257);
-  transition: all 0.2s ease;
+  cursor: pointer;
 }
-.tech-toggle-sub {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted, #5e6257);
-}
-.tech-toggle-btn.active {
-  background-color: #ffffff;
-  color: var(--foreground, #20211f);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
-}
-.tech-toggle-btn.active .tech-toggle-sub {
+
+.tech-toggle-btn:hover { color: var(--foreground); }
+
+.tech-toggle-btn[aria-selected="true"] {
+  border-color: #a44a00;
   color: #a44a00;
-  font-weight: 600;
 }
 
 .tech-pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(0.875rem, 1.6vw, 1.45rem);
+  width: min(100%, 69rem);
+  margin: clamp(2rem, 4.5vw, 3.75rem) auto 0;
 }
 
 .tech-pricing-card {
-  background: #ffffff;
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 1.5rem;
-  padding: 2.5rem 2rem;
+  --plan-padding: clamp(1.125rem, 2.15vw, 1.75rem);
   display: flex;
   flex-direction: column;
-  position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.tech-pricing-card:hover {
-  transform: translateY(-4px);
-  border-color: #d1b199;
-  box-shadow: 0 16px 36px -12px rgba(164, 74, 0, 0.1);
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 9px 25px -23px #30251a85;
 }
 
 .tech-pricing-card.featured {
-  border: 2px solid #f25c05;
-  background: linear-gradient(180deg, #ffffff 0%, #fffcf8 100%);
-  box-shadow: 0 16px 40px -15px rgba(242, 92, 5, 0.15);
+  background: var(--surface-warm);
+  border-color: #d9cabb;
+  box-shadow: 0 22px 42px -30px #4f382ab0;
 }
 
-.tech-card-popular-badge {
-  position: absolute;
-  top: -0.8rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #b84300;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.9rem;
-  border-radius: 999px;
-  white-space: nowrap;
+.tech-pricing-card-top {
+  padding: var(--plan-padding);
+  border-bottom: 1px solid var(--line);
 }
 
-.tech-card-tier-label {
-  font-size: 0.72rem;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.tech-pricing-card.featured .tech-pricing-card-top {
+  border-color: transparent;
+  background: #282520;
+  color: #fcfbf8;
+}
+
+.tech-card-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.tech-card-glyph {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: var(--background-subtle);
   color: #a44a00;
 }
 
-.tech-card-name {
-  font-size: 1.85rem;
-  margin-top: 0.25rem;
-  margin-bottom: 0.5rem;
+.tech-card-kind {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
 }
 
-.tech-card-tagline {
-  font-size: 0.88rem;
-  color: var(--muted, #5e6257);
-  line-height: 1.55;
-  min-height: 2.6rem;
+.featured .tech-card-glyph {
+  background: #483c2e;
+  color: #ffbc65;
 }
 
-.tech-card-price-block {
-  margin: 1.5rem 0;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line, #e2e1d7);
+.featured .tech-card-kind {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #986334;
+  border-radius: 0.4rem;
+  color: #ffd29a;
 }
+
+.tech-pricing-card .tech-card-name {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  letter-spacing: -0.035em;
+}
+
 .tech-card-price {
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: var(--foreground, #20211f);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.4rem;
+  margin-top: 0.6rem;
+  line-height: 1.1;
 }
+
+.tech-card-amount {
+  font-size: clamp(1.6rem, 3.15vw, 2.7rem);
+  font-weight: 750;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tech-card-amount sup {
+  margin-inline-start: 0.16em;
+  font-size: 0.47em;
+}
+
+.tech-card-price-prefix,
 .tech-card-note {
-  font-size: 0.78rem;
-  color: var(--muted, #5e6257);
-  margin-top: 0.25rem;
-  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tech-pricing-card .tech-card-note {
+  margin-top: 0.36rem;
+  line-height: 1.4;
+}
+
+.tech-pricing-card .tech-card-tagline {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.8875rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.featured :is(.tech-card-price-prefix, .tech-card-note, .tech-card-tagline) {
+  color: #e0d8cc;
+}
+
+.tech-pricing-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: var(--plan-padding);
 }
 
 .tech-card-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  background: #fbfbf7;
-  padding: 0.85rem 1rem;
-  border-radius: 0.75rem;
-  font-size: 0.78rem;
-  margin-bottom: 1.5rem;
-}
-.tech-card-meta-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.meta-label {
-  color: var(--muted, #5e6257);
-}
-.meta-value {
-  font-weight: 600;
-  text-align: right;
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.tech-card-features {
-  margin-bottom: 2rem;
+.tech-card-meta dd {
+  margin: 0;
+  color: var(--foreground);
 }
-.features-title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted, #5e6257);
-  margin-bottom: 0.85rem;
-}
+
 .features-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 0.65rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
+
 .features-list li {
   display: flex;
-  gap: 0.65rem;
+  gap: 0.6rem;
   align-items: flex-start;
-  line-height: 1.5;
+  line-height: 1.45;
 }
-.features-list li.excluded {
-  color: #5e6257;
-}
-.feat-icon {
-  font-weight: 700;
-  color: #a44a00;
-  display: inline-flex;
-  align-items: center;
-  margin-top: 2px;
-}
+
+.features-list li.excluded,
 .features-list li.excluded .feat-icon {
-  color: #5e6257;
-  text-decoration: none;
+  color: var(--muted);
 }
+
+.feat-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 0.13rem;
+  color: #a44a00;
+}
+
+.tech-package-details {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.tech-package-details summary {
+  width: fit-content;
+  min-height: 36px;
+  padding-block: 0.35rem;
+  cursor: pointer;
+  text-underline-offset: 0.2em;
+}
+
+.tech-package-details summary:hover { text-decoration: underline; }
+.tech-package-details .features-list { margin-top: 0.4rem; }
 
 .tech-card-action {
   margin-top: auto;
+  padding-top: 0.45rem;
+}
+
+.tech-card-action a {
+  width: 100%;
+  min-height: 44px;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.65rem;
+  text-align: start;
+}
+
+.tech-card-action .button-outline {
+  border-color: var(--line);
+}
+
+.tech-maintenance-card {
+  width: min(100%, 50rem);
+  margin: 2rem auto 0;
+}
+
+@media (min-width: 901px) {
+  .tech-pricing-grid .featured {
+    margin-block: -0.9rem;
+  }
+
+  .tech-pricing-grid .featured .tech-pricing-card-top {
+    padding-top: calc(var(--plan-padding) + 0.9rem);
+  }
+
+  .tech-pricing-grid .featured .tech-pricing-card-body {
+    padding-bottom: calc(var(--plan-padding) + 0.9rem);
+  }
+
+  .tech-pricing-grid .tech-pricing-card-top {
+    min-height: 16.25rem;
+  }
+
+  .tech-pricing-grid .featured .tech-pricing-card-top {
+    min-height: 17.15rem;
+  }
+}
+
+@media (min-width: 701px) {
+  .tech-maintenance-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tech-maintenance-card .tech-pricing-card-top {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 900px) {
+  .tech-pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+  }
+
+  .tech-card-amount {
+    font-size: clamp(2.1rem, 7vw, 2.7rem);
+  }
 }
 
 /* Comparison Table */
 .tech-comparison-container {
-  margin-top: 3.5rem;
-  background: #ffffff;
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 1.5rem;
-  padding: 2.25rem;
+  width: min(100%, 69rem);
+  margin: 3rem auto 0;
 }
 
 .tech-comparison-table-wrapper {
@@ -1187,11 +1034,8 @@
 }
 
 .tech-pricing-disclaimer-box {
-  margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
-  background: #f8f7f2;
-  border: 1px solid var(--line, #e2e1d7);
-  border-radius: 0.85rem;
+  width: min(100%, 69rem);
+  margin: 1.75rem auto 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -1427,6 +1271,66 @@
   box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.28);
 }
 
+.estimator-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.estimator-summary-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.estimator-summary-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ff9d52;
+}
+
+.estimator-summary-icon .icon {
+  vertical-align: 0;
+}
+
+.estimator-summary-panel h3.estimator-summary-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f5f4ea;
+  text-wrap: balance;
+}
+
+.estimator-category-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #e9e8df;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .estimator-breakdown-row {
   display: flex;
   align-items: center;
@@ -1443,32 +1347,29 @@
 /* --------------------------------------------------------------------------
    08. Development Process
    -------------------------------------------------------------------------- */
+.tech-process-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
 .tech-process-timeline {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1.5rem;
-  margin-top: 3rem;
+  gap: 0;
+  margin: 0;
   list-style: none;
   padding: 0;
 }
 
 .tech-process-card {
-  border-top: 2px solid var(--line, #e2e1d7);
-  padding-top: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.25s ease;
-}
-.tech-process-card:hover {
-  border-color: #f25c05;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
 }
 
-.tech-process-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
 .tech-process-num {
   font-size: 1.5rem;
   font-weight: 750;
@@ -1476,15 +1377,6 @@
   letter-spacing: -0.03em;
 }
 
-.tech-process-tagline {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted, #5e6257);
-  display: block;
-  margin-bottom: 0.35rem;
-}
 
 .tech-process-card-body h3 {
   font-size: 1.15rem;
@@ -1538,10 +1430,8 @@
   flex: 1;
 }
 .faq-chevron {
-  font-size: 1.35rem;
   color: var(--muted, #5e6257);
   transition: transform 0.25s ease;
-  font-weight: 400;
 }
 .tech-faq-item[open] .faq-chevron {
   transform: rotate(45deg);
@@ -1560,90 +1450,58 @@
    10. Final Consultation CTA Section
    -------------------------------------------------------------------------- */
 .tech-contact-section {
-  background-color: #20211f;
-  color: #ffffff;
-  padding-block: clamp(5rem, 10vw, 7.5rem);
-  position: relative;
-  overflow: hidden;
+  background-color: var(--background);
+  padding-block: clamp(2.75rem, 5vw, 4rem) clamp(2.25rem, 3.5vw, 3rem);
+  text-align: center;
 }
 
-.tech-contact-accent {
-  position: absolute;
-  top: 2rem;
-  right: 5%;
-  width: 55px;
-  opacity: 0.15;
-}
-
-.tech-contact-title {
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-top: 1.25rem;
-  margin-bottom: 1.5rem;
-  color: #ffffff;
-  max-width: 48rem;
+.tech-contact-section .tech-contact-title {
+  max-width: 55rem;
+  margin: 0 auto;
+  font-size: clamp(2rem, 4.1vw, 3.25rem);
+  text-wrap: balance;
 }
 
 .tech-contact-copy {
-  font-size: 1.15rem;
-  color: #d1d2ca;
-  max-width: 36rem;
-  line-height: 1.7;
-  margin-bottom: 2.5rem;
+  max-width: 37rem;
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  text-wrap: balance;
 }
 
 .tech-contact-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
+  justify-content: center;
+  gap: 0.625rem 0.875rem;
+  margin-top: 1.25rem;
 }
-.tech-contact-buttons .button-primary {
-  background: #ffffff;
-  color: #20211f;
-}
-.tech-contact-buttons .button-primary:hover {
-  background: #f4f4f0;
-}
+
 .tech-contact-buttons .button-outline {
-  border-color: #555750;
-  background-color: transparent;
-  color: #ffffff;
+  border-color: var(--line);
 }
-.tech-contact-buttons .button-outline:hover,
-.tech-contact-buttons .button-outline:focus-visible,
-.tech-contact-buttons .button-outline:active {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #20211f;
+
+.tech-contact-buttons .button-outline .icon {
+  color: #a44a00;
 }
-.tech-contact-buttons .button-ghost {
-  color: #a1a1aa;
-}
-.tech-contact-buttons .button-ghost:hover,
-.tech-contact-buttons .button-ghost:focus-visible,
-.tech-contact-buttons .button-ghost:active {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
+
+@media (max-width: 480px) {
+  .tech-contact-section .tech-contact-title {
+    font-size: clamp(1.625rem, 7.4vw, 2rem);
+  }
+
+  .tech-contact-buttons > a {
+    width: min(100%, 17rem);
+  }
 }
 
 /* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .tech-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .tech-hero-title {
-    max-width: 100%;
-  }
-  .tech-bento-featured,
-  .tech-bento-revamp,
-  .tech-bento-grid > .tech-bento-card:nth-child(3),
-  .tech-bento-grid > .tech-bento-card:nth-child(4) {
-    grid-column: span 12;
+  .tech-project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .tech-types-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1651,18 +1509,11 @@
   .tech-benefits-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .tech-pricing-grid {
-    grid-template-columns: 1fr;
-  }
   .tech-estimator-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .tech-estimator-summary {
     position: static;
-  }
-  .tech-process-timeline {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
   }
   .tech-faq-layout {
     grid-template-columns: 1fr;
@@ -1674,6 +1525,16 @@
 }
 
 @media (max-width: 768px) {
+  .tech-bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tech-bento-featured,
+  .tech-bento-revamp,
+  .tech-bento-grid > .tech-bento-card:nth-child(3),
+  .tech-bento-grid > .tech-bento-card:nth-child(4) {
+    grid-column: 1;
+  }
   .tech-explorer {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1689,8 +1550,9 @@
   .tech-benefits-grid {
     grid-template-columns: 1fr;
   }
-  .tech-process-timeline {
+  .tech-process-section {
     grid-template-columns: 1fr;
+    gap: 0;
   }
   .estimator-type-grid {
     grid-template-columns: 1fr;
@@ -1701,6 +1563,12 @@
 }
 
 @media (max-width: 540px) {
+  .tech-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 2.25rem);
+    gap: 0.55rem clamp(0.625rem, 4vw, 1.2rem);
+  }
+
   .tech-types-grid {
     grid-template-columns: 1fr;
   }
@@ -1710,28 +1578,16 @@
   .tech-project-grid {
     grid-template-columns: 1fr;
   }
-  .tech-pricing-toggle-wrap {
-    width: 100%;
-  }
   .tech-pricing-toggle {
-    display: flex;
     width: 100%;
-    max-width: 100%;
   }
   .tech-toggle-btn {
     flex: 1;
-    padding: 0.6rem 0.65rem;
-    font-size: 0.82rem;
+    padding-inline: 0.3rem;
+    font-size: 0.8rem;
     min-width: 0;
-  }
-  .tech-pricing-card {
-    padding: 1.75rem 1.25rem;
-  }
-  .tech-card-price {
-    font-size: clamp(1.6rem, 7vw, 2.25rem);
-  }
-  .tech-comparison-container {
-    padding: 1.25rem 1rem;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
   .estimator-step-card {
     padding: 1.25rem 1rem;
@@ -1745,23 +1601,40 @@
   .estimator-summary-panel {
     padding: 1.5rem 1.25rem;
   }
+  .estimator-summary-header {
+    gap: 0.5rem;
+  }
+  .estimator-summary-title-group {
+    gap: 0.5rem;
+  }
+  .estimator-summary-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .estimator-summary-panel h3.estimator-summary-title {
+    font-size: 0.8125rem;
+  }
+  .estimator-category-badge {
+    padding: 0.3125rem 0.625rem;
+    font-size: 0.6875rem;
+  }
 }
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
+  .tech-hero-motion {
+    display: none;
+  }
+
   .tech-marquee-track {
     animation: none;
     flex-wrap: wrap;
     justify-content: center;
   }
-  .tech-monitor-3d,
   .tech-bento-card,
   .tech-pricing-card,
   .tech-type-card {
     transition: none;
     transform: none !important;
-  }
-  .tech-monitor-depth {
-    display: none;
   }
 }

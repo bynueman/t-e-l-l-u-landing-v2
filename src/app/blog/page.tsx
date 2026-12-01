@@ -5,9 +5,10 @@ import {
   getPublicBlogCategories,
   getPublicBlogSettings,
 } from "@/lib/blog";
+import { getBlogCategoryTheme } from "@/lib/blog-theme";
 import { BlogExplorer } from "@/components/blog/blog-explorer";
 import { HomeMotion } from "@/components/home/home-motion";
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 import { TelluFloatingAccent } from "@/components/layout/tellu-floating-accent";
 
 export const dynamic = "force-dynamic";
@@ -15,10 +16,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const settings = getPublicBlogSettings();
   return {
-    title: { absolute: "Blog TELLU — Teknologi, Branding & Bisnis Digital" },
+    title: { absolute: "Blog TELLU | Teknologi, Branding & Bisnis Digital" },
     description: settings.defaultSeoDescription,
     openGraph: {
-      title: "Blog TELLU — Teknologi, Branding & Bisnis Digital",
+      title: "Blog TELLU | Teknologi, Branding & Bisnis Digital",
       description: settings.defaultSeoDescription,
       type: "website",
     },
@@ -30,6 +31,9 @@ export default function BlogPage() {
   const allPosts = getAllPublicBlogPosts();
   const categories = getPublicBlogCategories();
   const featuredPost = allPosts.find((p) => p.featured) ?? allPosts[0] ?? null;
+  const featuredAccent = featuredPost
+    ? getBlogCategoryTheme(featuredPost.ecosystem, featuredPost.category)
+    : getBlogCategoryTheme("technology", "technology");
 
   return (
     <main className="bg-[#fcfbf8] min-h-screen pt-32 sm:pt-40 pb-24">
@@ -64,7 +68,7 @@ export default function BlogPage() {
                   <div className="mt-7 flex flex-wrap gap-3">
                     <Link href="/technology" className="button-outline text-xs sm:text-sm">
                       <span>Jelajahi TELLU Technology</span>
-                      <Icon name="arrow-right" size={15} />
+                      <Icon name="arrow-right" size={16} />
                     </Link>
                     <Link href="/#contact" className="button-ghost text-xs sm:text-sm">
                       <span>Hubungi Tim Kami</span>
@@ -104,10 +108,10 @@ export default function BlogPage() {
                       </div>
 
                       <div className="flex flex-col justify-center lg:col-span-5">
-                        <div className="flex items-center gap-2.5">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffd8bd] bg-[#fff2e8] px-3 py-1 text-xs font-bold text-[#9a3f00]">
-                            <i className="h-1.5 w-1.5 rounded-full bg-[#ee961e]" />
-                            {featuredPost.categoryLabel}
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-[#fcfbf8] px-2.5 py-1 text-[11.5px] font-semibold tracking-tight text-foreground">
+                            <Icon name={featuredAccent.icon} size={16} className={featuredAccent.ink} />
+                            <span>{featuredPost.categoryLabel}</span>
                           </span>
                           <span className="text-xs text-muted font-medium">
                             {featuredPost.readingTimeMinutes} mnt baca
@@ -117,7 +121,7 @@ export default function BlogPage() {
                         <h2 className="display mt-4 text-2xl sm:text-3xl font-bold leading-tight text-foreground">
                           <Link
                             href={`/blog/${featuredPost.slug}`}
-                            className="transition-colors hover:text-[#9a3f00]"
+                            className={`transition-colors ${featuredAccent.hoverText}`}
                           >
                             {featuredPost.title}
                           </Link>
@@ -137,7 +141,7 @@ export default function BlogPage() {
                             className="button-primary inline-flex items-center gap-2 text-xs font-bold !min-h-10 px-5"
                           >
                             <span>Baca Artikel</span>
-                            <Icon name="arrow-right" size={14} />
+                            <Icon name="arrow-right" size={16} />
                           </Link>
                         </div>
                       </div>
@@ -179,7 +183,7 @@ export default function BlogPage() {
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 text-xs font-bold text-foreground transition-all duration-200 hover:bg-[#fff2e8] hover:shadow-lg hover:shadow-black/20"
                 >
                   <span>Mulai Konsultasi</span>
-                  <Icon name="arrow-right" size={14} />
+                  <Icon name="arrow-right" size={16} />
                 </Link>
               </div>
             </div>

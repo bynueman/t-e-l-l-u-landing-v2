@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { search as copy } from "@/i18n/dictionaries/id";
+import { footer, search as copy } from "@/i18n/dictionaries/id";
 import { usePathname } from "next/navigation";
 import { SmartSearch } from "./smart-search";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BrandSymbol } from "@/components/layout/brand-mark";
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 
 gsap.registerPlugin(useGSAP);
 
@@ -36,12 +36,21 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
 function FloatingSearch({ pathname }: { pathname: string }) {
   const [heroVisible, setHeroVisible] = useState(true);
   const [open, setOpen] = useState(false);
+  const [pastThreshold, setPastThreshold] = useState(false);
   const show = pathname !== "/" || !heroVisible;
   const expanded = open && show;
+  const showBackToTop = show && pastThreshold && !expanded;
   const dock = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const transition = useRef<gsap.core.Tween | null>(null);
+
+  useEffect(() => {
+    const update = () => setPastThreshold(window.scrollY > 240);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useGSAP(() => {
     const element = dock.current!;
@@ -101,13 +110,38 @@ function FloatingSearch({ pathname }: { pathname: string }) {
 
   function close() { setOpen(false); trigger.current?.focus(); }
 
+  function backToTop() {
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (heading) {
+      if (!heading.hasAttribute("tabindex")) {
+        heading.tabIndex = -1;
+        heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+      }
+      heading.focus({ preventScroll: true });
+    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+  }
+
   return (
         <div ref={dock} className="floating-search-dock" data-visible={show} inert={!show} aria-hidden={!show}>
           {expanded && (
             <div id="floating-search-panel" className="search-panel floating-search-panel" role="region" aria-label={copy.region} onKeyDown={(event) => { if (event.key === "Escape") close(); }}>
-              <div className="mb-4 flex items-center justify-between gap-4"><p className="font-bold">{copy.title}</p><button type="button" onClick={close} aria-label={copy.close} className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/[0.04] hover:text-foreground"><Icon name="x" size={16} /></button></div>
+              <div className="mb-4 flex items-center justify-between gap-4"><p className="font-bold">{copy.title}</p><button type="button" onClick={close} aria-label={copy.close} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/[0.04] hover:text-foreground"><Icon name="x" size={16} /></button></div>
               <SmartSearch compact inputRef={input} onNavigate={() => setOpen(false)} />
             </div>
+          )}
+          {!expanded && (
+            <button
+              type="button"
+              className="floating-back-to-top"
+              data-visible={showBackToTop}
+              inert={!showBackToTop}
+              aria-label={footer.backToTop}
+              onClick={backToTop}
+            >
+              <Icon name="arrow-right" size={22} />
+            </button>
           )}
           <button ref={trigger} type="button" aria-expanded={expanded} aria-controls="floating-search-panel" aria-label={expanded ? copy.close : copy.open} onClick={() => expanded ? close() : setOpen(true)} className="floating-search-trigger">
             <BrandSymbol /><span>{copy.dock}</span>

@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { home, portfolio as copy } from "@/i18n/dictionaries/id";
 import { technologyProjects } from "@/lib/technology-portfolio";
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 import { useMotionPaused } from "./home-motion";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -26,7 +26,6 @@ function getReducedMotionServerSnapshot() {
 
 export function FeaturedWork() {
   const [active, setActive] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const globalMotionPaused = useMotionPaused();
   const prefersReducedMotion = useSyncExternalStore(
@@ -38,7 +37,7 @@ export function FeaturedWork() {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const totalProjects = technologyProjects.length;
-  const isPaused = userPaused || hovered || globalMotionPaused || prefersReducedMotion;
+  const isPaused = hovered || globalMotionPaused || prefersReducedMotion;
 
   const nextSlide = useCallback(() => {
     setActive((prev) => (prev + 1) % totalProjects);
@@ -156,14 +155,6 @@ export function FeaturedWork() {
           0{active + 1} / 0{totalProjects} <span>{technologyProjects[active].name}</span>
         </p>
         <div className="slideshow-arrows">
-          <button
-            type="button"
-            aria-label={userPaused ? "Lanjutkan slideshow portfolio" : "Jeda slideshow portfolio"}
-            aria-pressed={userPaused}
-            onClick={() => setUserPaused((p) => !p)}
-          >
-            <Icon name={userPaused ? "play" : "pause"} size={14} />
-          </button>
           <button
             type="button"
             aria-label={copy.previous}

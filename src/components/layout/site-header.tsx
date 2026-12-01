@@ -11,33 +11,11 @@ import { Logo } from "./logo";
 import { NavServicesMenu } from "./nav-services-menu";
 import { NavWorkMenu } from "./nav-work-menu";
 import { MobileNav } from "./mobile-nav";
-import { Icon } from "@/components/ui/icon";
+import { DropdownIcon, Icon } from "@/components/ui/public-icon";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type DropdownId = "services" | "work" | null;
-
-function ChevronDown({ className = "", open = false }: { className?: string; open?: boolean }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      className={`shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        open ? "rotate-180" : "rotate-0"
-      } ${className}`}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -52,6 +30,10 @@ function HeaderContent({ pathname }: { pathname: string }) {
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<NodeJS.Timeout | null>(null);
+  const workGroupRef = useRef<HTMLDivElement>(null);
+  const workTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const workHoverPreview = useRef(false);
 
   // Active route detections
   const isHome = pathname === "/";
@@ -69,6 +51,11 @@ function HeaderContent({ pathname }: { pathname: string }) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
+  }, []);
+
+  const closeMobile = useCallback(() => {
+    setMobileOpen(false);
+    mobileTriggerRef.current?.focus({ preventScroll: true });
   }, []);
 
   // Open dropdown with cancel of pending close
@@ -197,16 +184,21 @@ function HeaderContent({ pathname }: { pathname: string }) {
   // Outside click and Escape key handler to close dropdowns and mobile menu
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+      const target = event.target;
+      if (target instanceof Element && !navRef.current?.contains(target) && !target.closest("#mobile-navigation")) {
+        cancelClose();
         setActiveDropdown(null);
         setMobileOpen(false);
       }
     }
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setActiveDropdown(null);
-        setMobileOpen(false);
+      if (event.key !== "Escape") return;
+      cancelClose();
+      if (activeDropdown === "work" && workGroupRef.current?.contains(document.activeElement)) {
+        workTriggerRef.current?.focus({ preventScroll: true });
       }
+      setActiveDropdown(null);
+      if (mobileOpen) closeMobile();
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -214,7 +206,7 @@ function HeaderContent({ pathname }: { pathname: string }) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [activeDropdown, cancelClose, closeMobile, mobileOpen]);
 
   return (
     <header
@@ -227,7 +219,7 @@ function HeaderContent({ pathname }: { pathname: string }) {
     >
       <div
         ref={navRef}
-        className="nav-shell relative flex items-center justify-between mx-auto rounded-full w-full max-w-[1240px] min-h-[58px] lg:min-h-[68px] px-5 sm:px-6 lg:px-8 py-2 lg:py-2.5"
+        className={`nav-shell relative flex items-center justify-between mx-auto rounded-full w-full max-w-[1240px] min-h-[58px] lg:min-h-[68px] px-5 sm:px-6 lg:px-8 py-2 lg:py-2.5 ${mobileOpen ? "z-[51] lg:z-auto" : ""}`}
       >
         {/* Logo on the left */}
         <Logo />
@@ -274,7 +266,7 @@ function HeaderContent({ pathname }: { pathname: string }) {
               }`}
             >
               <span>{copy.services}</span>
-              <ChevronDown open={activeDropdown === "services"} />
+              <DropdownIcon open={activeDropdown === "services"} />
             </button>
 
             {/* Services Dropdown */}
@@ -287,16 +279,52 @@ function HeaderContent({ pathname }: { pathname: string }) {
 
           {/* 3. Portfolio (Portfolio Dropdown Trigger) */}
           <div
+            ref={workGroupRef}
             className="relative"
-            onMouseEnter={() => openDropdown("work")}
-            onMouseLeave={scheduleClose}
+            onPointerEnter={(event) => {
+              if (event.pointerType !== "mouse") return;
+              cancelClose();
+              if (activeDropdown !== "work") {
+                workHoverPreview.current = true;
+                openDropdown("work");
+              }
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+                scheduleClose();
+              }
+            }}
+            onFocus={cancelClose}
+            onBlur={(event) => {
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                cancelClose();
+                setActiveDropdown((current) => current === "work" ? null : current);
+              }
+            }}
           >
             <button
+              ref={workTriggerRef}
               type="button"
               aria-expanded={activeDropdown === "work"}
               aria-controls="work-dropdown"
-              onClick={() => toggleDropdown("work")}
-              onKeyDown={(e) => handleKeyNav(e, "work")}
+              onClick={(event) => {
+                if (workHoverPreview.current && event.detail > 0) {
+                  workHoverPreview.current = false;
+                  openDropdown("work");
+                  return;
+                }
+                workHoverPreview.current = false;
+                toggleDropdown("work");
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown") return;
+                event.preventDefault();
+                workHoverPreview.current = false;
+                openDropdown("work");
+                requestAnimationFrame(() => {
+                  workGroupRef.current?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus();
+                });
+              }}
               className={`nav-item group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors ${
                 isWorkActive || activeDropdown === "work"
                   ? "text-foreground font-semibold bg-black/[0.03]"
@@ -304,13 +332,19 @@ function HeaderContent({ pathname }: { pathname: string }) {
               }`}
             >
               <span>{copy.work}</span>
-              <ChevronDown open={activeDropdown === "work"} />
+              <DropdownIcon open={activeDropdown === "work"} />
             </button>
 
             {/* Portfolio Dropdown */}
             <NavWorkMenu
               open={activeDropdown === "work"}
-              onClose={() => setActiveDropdown(null)}
+              onClose={() => {
+                if (workGroupRef.current?.contains(document.activeElement)) {
+                  workTriggerRef.current?.focus({ preventScroll: true });
+                }
+                cancelClose();
+                setActiveDropdown(null);
+              }}
             />
           </div>
 
@@ -345,40 +379,29 @@ function HeaderContent({ pathname }: { pathname: string }) {
           className="site-cta group relative hidden shrink-0 items-center gap-2 rounded-full bg-foreground font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-black/15 lg:inline-flex min-h-[40px] px-5 text-xs"
         >
           <span>{copy.contact}</span>
-          <Icon name="message" size={14} className="transition-transform duration-200 group-hover:scale-105" />
+          <Icon name="message" size={16} className="transition-transform duration-200 group-hover:scale-105" />
         </Link>
 
         {/* Mobile Menu Toggle Button */}
         <button
+          ref={mobileTriggerRef}
           type="button"
           aria-label={mobileOpen ? copy.close : copy.open}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-foreground transition-colors hover:bg-black/[0.04] lg:hidden"
+          style={{ zIndex: 51 }}
+          className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-foreground transition-colors hover:bg-black/[0.04] lg:hidden"
         >
-          <span className="sr-only">{mobileOpen ? copy.close : copy.open}</span>
-          <div className="relative w-4 h-3 flex flex-col justify-between">
-            <span
-              className={`block h-0.5 w-full bg-current rounded-full transition-transform duration-200 ${
-                mobileOpen ? "rotate-45 translate-y-1.5" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-full bg-current rounded-full transition-transform duration-200 ${
-                mobileOpen ? "-rotate-45 -translate-y-1" : ""
-              }`}
-            />
-          </div>
+          <Icon name={mobileOpen ? "x" : "menu"} size={20} />
         </button>
 
-        {/* Mobile Navigation Drawer */}
-        <MobileNav
-          open={mobileOpen}
-          onClose={() => setMobileOpen(false)}
-          activePath={pathname}
-        />
       </div>
+      <MobileNav
+        open={mobileOpen}
+        onClose={closeMobile}
+        activePath={pathname}
+      />
     </header>
   );
 }

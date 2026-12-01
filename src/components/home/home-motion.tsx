@@ -23,9 +23,25 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
 
       // Hero copy entrance
       if (root.querySelector("#hero")) {
-        gsap.timeline({ defaults: { ease: "power3.out", duration: 0.7 } })
+        gsap.timeline({ defaults: { ease: "power3.out", duration: 0.7, clearProps: "transform,opacity" } })
           .from(".hero-copy", { opacity: 0, y: 16 }, 0.1)
           .from(".hero-search-zone", { opacity: 0, y: 16, duration: 0.75 }, 0.2);
+      }
+
+      const about = root.querySelector<HTMLElement>(".home-intro");
+      const aboutHeader = about?.querySelector<HTMLElement>(".about-header");
+      if (about && aboutHeader) {
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: about,
+            start: "clamp(top 94%)",
+            end: "clamp(top 36%)",
+            scrub: 0.55,
+          },
+          defaults: { ease: "none" },
+        })
+          .fromTo(about, { "--about-entry": 1 }, { "--about-entry": 0 }, 0)
+          .fromTo(aboutHeader, { y: 8, opacity: 0.82 }, { y: 0, opacity: 1 }, 0);
       }
 
       // Proximity brand floaters

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicBlogPost, getRelatedPublicBlogPosts } from "@/lib/blog";
+import { getBlogCategoryTheme } from "@/lib/blog-theme";
 import { buildArticleJsonLd, serializeJsonLd } from "@/lib/seo-jsonld";
 import { StructuredArticleRenderer } from "@/components/blog/structured-article-renderer";
 import { HomeMotion } from "@/components/home/home-motion";
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 import { siteUrl } from "@/config/site";
 
 export const dynamic = "force-dynamic";
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   }
 
   const pageTitle = post.seoTitle.toUpperCase().includes("TELLU")
-    ? { absolute: `${post.seoTitle} — Blog` }
-    : `${post.seoTitle} — Blog`;
+    ? { absolute: `${post.seoTitle} | Blog` }
+    : `${post.seoTitle} | Blog`;
 
   return {
     title: pageTitle,
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       ? { alternates: { canonical: new URL(`/blog/${post.slug}`, siteUrl).toString() } }
       : {}),
     openGraph: {
-      title: `${post.seoTitle} — TELLU Blog`,
+      title: `${post.seoTitle} | TELLU Blog`,
       description: post.seoDescription,
       type: "article",
       publishedTime: post.publishedAtIso,
@@ -60,30 +61,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   const relatedPosts = getRelatedPublicBlogPosts(post.slug, 2);
   const jsonLdSchemas = buildArticleJsonLd(post, siteUrl);
 
-  const getCategoryStyles = (ecosystem: typeof post.ecosystem, category: string) => {
-    const key = ecosystem ?? category;
-    if (key === "creative") {
-      return {
-        pill: "bg-[#f5fae8] text-[#4c630e] border-[#e2f0b8]",
-        dot: "bg-[#97b926]",
-        accentBorder: "border-[#5d7712]",
-      };
-    }
-    if (key === "business") {
-      return {
-        pill: "bg-[#f2efff] text-[#5540ba] border-[#ded7fc]",
-        dot: "bg-[#6956dc]",
-        accentBorder: "border-[#5540ba]",
-      };
-    }
-    return {
-      pill: "bg-[#fff2e8] text-[#9a3f00] border-[#ffd8bd]",
-      dot: "bg-[#ee961e]",
-      accentBorder: "border-[#c25700]",
-    };
-  };
-
-  const catStyle = getCategoryStyles(post.ecosystem, post.category);
+  const catStyle = getBlogCategoryTheme(post.ecosystem, post.category);
 
   return (
     <main className="bg-[#fcfbf8] min-h-screen pt-32 sm:pt-40 pb-28">
@@ -101,23 +79,21 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               href="/blog"
               className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-semibold text-muted transition-colors hover:text-foreground hover:bg-black/[0.02]"
             >
-              <Icon name="arrow-left" size={13} />
+              <Icon name="arrow-left" size={16} />
               <span>Kembali ke Blog</span>
             </Link>
           </div>
 
           <header data-reveal className="max-w-3xl mb-10">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${catStyle.pill}`}
-              >
-                <i className={`h-1.5 w-1.5 rounded-full ${catStyle.dot}`} />
-                {post.categoryLabel}
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-4">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold tracking-tight text-foreground shadow-[0_1px_2px_rgba(32,33,31,0.03)]">
+                <Icon name={catStyle.icon} size={16} className={catStyle.ink} />
+                <span>{post.categoryLabel}</span>
               </span>
               <span className="text-xs text-muted font-medium">
                 {post.readingTimeMinutes} menit baca
               </span>
-              <span className="text-xs text-muted" aria-hidden="true">•</span>
+              <span className="text-xs text-foreground/25" aria-hidden="true">|</span>
               <span className="text-xs text-muted">{post.publishedAt}</span>
             </div>
 
@@ -158,7 +134,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           <article data-reveal className="mx-auto max-w-[66ch] text-foreground">
             <StructuredArticleRenderer
               document={post.structuredContent}
-              accentBorderClass={catStyle.accentBorder}
+              accentBorderClass={catStyle.articleAccentBorder}
             />
 
             {post.tags.length > 0 && (
@@ -215,7 +191,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                     </div>
                     <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-foreground pt-3 border-t border-line/60">
                       <span>Baca artikel</span>
-                      <Icon name="arrow-right" size={13} className="transition-transform group-hover:translate-x-0.5" />
+                      <Icon name="arrow-right" size={16} className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 ))}
@@ -238,7 +214,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                 className="mt-4 sm:mt-0 inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-white px-5 text-xs font-bold text-foreground transition-all duration-200 hover:bg-[#fff2e8]"
               >
                 <span>Hubungi Kami</span>
-                <Icon name="message" size={14} />
+                <Icon name="message" size={16} />
               </Link>
             </div>
           </div>

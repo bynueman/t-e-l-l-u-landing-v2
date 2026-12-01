@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Icon, IconBadge } from "@/components/ui/icon";
+import { ecosystemIcons, Icon, IconBadge } from "@/components/ui/public-icon";
 
 interface NavServicesMenuProps {
   open: boolean;
@@ -14,7 +14,6 @@ const serviceEcosystems = [
     id: "technology",
     name: "Technology",
     href: "/technology",
-    badgeName: "code" as const,
     tone: "technology" as const,
     description: "Website, domain & maintenance",
   },
@@ -22,7 +21,6 @@ const serviceEcosystems = [
     id: "creative",
     name: "Creative",
     href: "/creative",
-    badgeName: "palette" as const,
     tone: "creative" as const,
     description: "Branding, konten & media sosial",
   },
@@ -30,7 +28,6 @@ const serviceEcosystems = [
     id: "business",
     name: "Business",
     href: "/business",
-    badgeName: "app" as const,
     tone: "business" as const,
     description: "Software & SaaS bisnis",
   },
@@ -64,7 +61,7 @@ export function NavServicesMenu({ open, onClose, activePath }: NavServicesMenuPr
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <IconBadge name={eco.badgeName} tone={eco.tone} />
+                  <IconBadge name={ecosystemIcons[eco.tone]} tone={eco.tone} />
                   <div className="min-w-0">
                     <span className="block text-sm font-bold text-foreground">
                       {eco.name}
@@ -78,7 +75,7 @@ export function NavServicesMenu({ open, onClose, activePath }: NavServicesMenuPr
                   aria-hidden="true"
                   className="text-muted/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
                 >
-                  <Icon name="chevron-right" size={15} />
+                  <Icon name="chevron-right" size={16} />
                 </span>
               </Link>
             );

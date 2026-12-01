@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 export default function Creative() {
   return (
     <EcosystemPage
+      comingSoon
       ecosystem={{
         name: "Creative",
         tone: "creative",

@@ -4,7 +4,8 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import type { PublicBlogPost } from "@/lib/blog";
 import type { CategoryRecord } from "@/lib/cms/categories";
-import { Icon } from "@/components/ui/icon";
+import { getBlogCategoryTheme } from "@/lib/blog-theme";
+import { Icon } from "@/components/ui/public-icon";
 
 interface BlogExplorerProps {
   posts: PublicBlogPost[];
@@ -53,35 +54,6 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
     setSearchQuery("");
   };
 
-  const getCategoryTheme = (ecosystem: PublicBlogPost["ecosystem"], slug: string) => {
-    const key = ecosystem ?? slug;
-    if (key === "creative") {
-      return {
-        pill: "bg-[#f5fae8] text-[#4c630e] border-[#e2f0b8]",
-        dot: "bg-[#97b926]",
-        activeBtn: "bg-[#4c630e] text-white shadow-sm",
-        border: "hover:border-[#97b926]/40",
-        hoverText: "group-hover:text-[#4c630e]",
-      };
-    }
-    if (key === "business") {
-      return {
-        pill: "bg-[#f2efff] text-[#5540ba] border-[#ded7fc]",
-        dot: "bg-[#6956dc]",
-        activeBtn: "bg-[#5540ba] text-white shadow-sm",
-        border: "hover:border-[#6956dc]/40",
-        hoverText: "group-hover:text-[#5540ba]",
-      };
-    }
-    return {
-      pill: "bg-[#fff2e8] text-[#9a3f00] border-[#ffd8bd]",
-      dot: "bg-[#ee961e]",
-      activeBtn: "bg-[#b84300] text-white shadow-sm",
-      border: "hover:border-[#ee961e]/40",
-      hoverText: "group-hover:text-[#9a3f00]",
-    };
-  };
-
   if (posts.length === 0) return null;
 
   return (
@@ -95,10 +67,10 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
               role="tab"
               aria-selected={selectedCategory === "semua"}
               onClick={() => setSelectedCategory("semua")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                 selectedCategory === "semua"
-                  ? "bg-foreground text-white shadow-sm"
-                  : "bg-white border border-line text-muted hover:text-foreground hover:bg-black/[0.02]"
+                  ? "bg-foreground text-white border-foreground shadow-sm"
+                  : "bg-white border-line text-muted hover:text-foreground hover:border-foreground/25"
               }`}
             >
               <span>Semua</span>
@@ -106,7 +78,7 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
 
             {activeCategories.map((cat) => {
               const isActive = selectedCategory === cat.slug;
-              const theme = getCategoryTheme(cat.ecosystem, cat.slug);
+              const theme = getBlogCategoryTheme(cat.ecosystem, cat.slug);
               return (
                 <button
                   key={cat.id}
@@ -114,13 +86,17 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? theme.activeBtn
-                      : "bg-white border border-line text-muted hover:text-foreground hover:bg-black/[0.02]"
+                      ? theme.activeTab
+                      : "bg-white border-line text-muted hover:text-foreground hover:border-foreground/25"
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-white" : theme.dot}`} />
+                  <Icon
+                    name={theme.icon}
+                    size={16}
+                    className={isActive ? "text-white" : theme.ink}
+                  />
                   <span>{cat.name}</span>
                 </button>
               );
@@ -131,7 +107,7 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
         <div className="relative w-full md:w-72">
           <Icon
             name="search"
-            size={15}
+            size={16}
             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
           />
           <input
@@ -140,16 +116,16 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari artikel..."
             aria-label="Cari artikel"
-            className="w-full rounded-full border border-line bg-white pl-9 pr-9 py-2 text-xs font-medium text-foreground placeholder:text-muted focus:border-foreground focus:outline-none transition-colors"
+            className="min-h-11 w-full rounded-full border border-line bg-white pl-9 pr-11 py-2 text-xs font-medium text-foreground placeholder:text-muted focus:border-foreground focus:outline-none transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Hapus pencarian"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground"
+              className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-foreground"
             >
-              <Icon name="x" size={14} />
+              <Icon name="x" size={16} />
             </button>
           )}
         </div>
@@ -159,13 +135,13 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
       {filteredPosts.length > 0 ? (
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {filteredPosts.map((post) => {
-            const theme = getCategoryTheme(post.ecosystem, post.category);
+            const theme = getBlogCategoryTheme(post.ecosystem, post.category);
             const isFeatured = post.slug === featuredSlug;
 
             return (
               <article
                 key={post.slug}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 ${theme.border}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 ${theme.cardBorderHover}`}
               >
                 <div>
                   <Link
@@ -191,12 +167,10 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
                     )}
                   </Link>
 
-                  <div className="mt-4 flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${theme.pill}`}
-                    >
-                      <i className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
-                      {post.categoryLabel}
+                  <div className="mt-4 pt-3.5 border-t border-line/70 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-[#fcfbf8] px-2.5 py-1 text-[11.5px] font-semibold tracking-tight text-foreground">
+                      <Icon name={theme.icon} size={16} className={theme.ink} />
+                      <span>{post.categoryLabel}</span>
                     </span>
                     <span className="text-xs text-muted font-medium">
                       {post.readingTimeMinutes} mnt baca
@@ -215,12 +189,12 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
                   <span className="text-xs text-muted">{post.publishedAt}</span>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-foreground transition-colors group-hover:text-[#9a3f00]"
+                    className={`inline-flex items-center gap-1 text-xs font-bold text-foreground transition-colors ${theme.hoverText}`}
                   >
                     <span>Baca</span>
                     <Icon
                       name="arrow-right"
-                      size={13}
+                      size={16}
                       className="transition-transform duration-200 group-hover:translate-x-0.5"
                     />
                   </Link>
@@ -243,7 +217,7 @@ export function BlogExplorer({ posts, categories, featuredSlug }: BlogExplorerPr
             onClick={resetFilters}
             className="button-outline mt-5 text-xs font-semibold !min-h-9 px-4 inline-flex items-center gap-1.5"
           >
-            <Icon name="reset" size={13} />
+            <Icon name="reset" size={16} />
             <span>Reset Pencarian</span>
           </button>
         </div>

@@ -2,148 +2,194 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { ecosystemIcons, Icon, type IconName } from "@/components/ui/public-icon";
+import { portfolio } from "@/i18n/dictionaries/id";
 import { technologyProjects } from "@/lib/technology-portfolio";
-import { Icon } from "@/components/ui/icon";
+import "./nav-work-menu.css";
 
-interface NavWorkMenuProps {
-  open: boolean;
-  onClose: () => void;
-}
+const copy = portfolio.navigation;
+const explorerHref = "/technology#selected-work";
 
-const portfolioCategories = [
+type PortfolioEcosystem = {
+  id: keyof typeof ecosystemIcons;
+  name: string;
+  href: string;
+  link: string;
+  categories: readonly { title: string; description: string; icon: IconName; href: string }[];
+  featured: readonly { name: string; category: string; image: string; href: string }[];
+} & (
+  | { status: "available" }
+  | { status: "coming-soon"; description: string }
+);
+
+const ecosystems: readonly PortfolioEcosystem[] = [
   {
-    id: "company-profile",
-    title: "Company Profile",
-    subtitle: "Website institusi & bisnis",
-    icon: "browser" as const,
-    href: "/technology#selected-work",
+    id: "technology",
+    name: "Technology",
+    status: "available",
+    href: explorerHref,
+    link: copy.all,
+    categories: [
+      { ...copy.categories.companyProfile, icon: "browser", href: explorerHref },
+      { ...copy.categories.ecommerce, icon: "cart", href: "/technology#capabilities" },
+      { ...copy.categories.webApp, icon: "app", href: "/technology#capabilities" },
+      { ...copy.categories.revamp, icon: "refresh", href: "/technology#packages" },
+    ],
+    featured: ["uniprime", "yuk-education"].flatMap((id) => {
+      const project = technologyProjects.find((item) => item.id === id);
+      return project ? [{ ...project, href: `/technology?project=${project.id}#selected-work` }] : [];
+    }),
   },
   {
-    id: "ecommerce",
-    title: "Katalog & E-Commerce",
-    subtitle: "Toko online & booking",
-    icon: "cart" as const,
-    href: "/technology#capabilities",
+    id: "creative",
+    name: "Creative",
+    status: "coming-soon",
+    href: "/creative",
+    ...copy.creative,
+    categories: [],
+    featured: [],
   },
   {
-    id: "webapp",
-    title: "Web App & SaaS",
-    subtitle: "Sistem & platform digital",
-    icon: "app" as const,
-    href: "/technology#capabilities",
+    id: "business",
+    name: "Business",
+    status: "coming-soon",
+    href: "/business",
+    ...copy.business,
+    categories: [],
+    featured: [],
   },
-  {
-    id: "revamp",
-    title: "Website Revamp",
-    subtitle: "Pembaruan arsitektur & SEO",
-    icon: "refresh" as const,
-    href: "/technology#packages",
-  },
-] as const;
+];
 
-export function NavWorkMenu({ open, onClose }: NavWorkMenuProps) {
-  // Show only top 2 curated projects as featured highlights to stay compact
-  const featuredProjects = technologyProjects.slice(0, 2);
-
+export function NavWorkMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <div
       id="work-dropdown"
-      role="region"
-      aria-label="Menu Portfolio TELLU"
-      className={`nav-dropdown-panel absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50 w-[440px] max-w-[calc(100vw-2rem)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        open
-          ? "opacity-100 translate-y-0 pointer-events-auto"
-          : "opacity-0 translate-y-[5px] pointer-events-none invisible"
-      }`}
+      className="portfolio-dropdown absolute left-1/2 top-full z-50 w-[440px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3"
+      data-open={open}
+      inert={!open}
     >
-      <div className="overflow-hidden rounded-3xl border border-line bg-white/98 p-5 shadow-2xl shadow-black/10 backdrop-blur-xl">
-        {/* Header Bar */}
-        <div className="mb-3.5 flex items-center justify-between border-b border-line pb-3">
-          <span className="text-xs font-bold text-foreground">Kategori Proyek Website</span>
-          <Link
-            href="/technology#selected-work"
-            onClick={onClose}
-            className="group inline-flex items-center gap-1 text-xs font-semibold text-[#a44a00] hover:text-[#b85400] transition-colors"
+      <PortfolioMenu mobile={false} onClose={onClose} />
+    </div>
+  );
+}
+
+export function PortfolioMenu({ mobile, onClose }: { mobile: boolean; onClose: () => void }) {
+  const id = useId();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const active = ecosystems[activeIndex];
+
+  function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let nextIndex;
+    switch (event.key) {
+      case "ArrowLeft": nextIndex = (index - 1 + ecosystems.length) % ecosystems.length; break;
+      case "ArrowRight": nextIndex = (index + 1) % ecosystems.length; break;
+      case "Home": nextIndex = 0; break;
+      case "End": nextIndex = ecosystems.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setActiveIndex(nextIndex);
+    tabs.current[nextIndex]?.focus();
+  }
+
+  return (
+    <div
+      className={`portfolio-menu ${mobile ? "portfolio-menu--mobile" : "portfolio-menu--desktop"}`}
+    >
+      <p id={`${id}-label`} className="text-sm font-semibold text-foreground">{copy.title}</p>
+      <div
+        role="tablist"
+        aria-labelledby={`${id}-label`}
+        className={`portfolio-menu-tabs ecosystem-${active.id}`}
+        style={{ "--portfolio-tab-offset": `${activeIndex * 100}%` } as CSSProperties}
+      >
+        {ecosystems.map((ecosystem, index) => (
+          <button
+            key={ecosystem.id}
+            ref={(button) => { tabs.current[index] = button; }}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${ecosystem.id}`}
+            aria-controls={`${id}-panel-${ecosystem.id}`}
+            aria-selected={index === activeIndex}
+            tabIndex={index === activeIndex ? 0 : -1}
+            onClick={() => setActiveIndex(index)}
+            onKeyDown={(event) => handleTabKey(event, index)}
+            className={`portfolio-menu-tab portfolio-menu-${ecosystem.id}`}
           >
-            <span>Semua Portfolio</span>
-            <Icon name="arrow-right" size={13} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
-        {/* 1. Categorized Solutions (Scalable 2x2 Grid) */}
-        <div className="grid grid-cols-2 gap-2 mb-4">
-          {portfolioCategories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={cat.href}
-              onClick={onClose}
-              className="group flex items-start gap-2.5 rounded-xl p-2.5 border border-line/60 bg-[#fdfdfb] hover:bg-[#fff7ed] hover:border-[#fed7aa] transition-all"
-            >
-              <div className="mt-0.5 text-muted group-hover:text-[#a44a00] transition-colors">
-                <Icon name={cat.icon} size={16} />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-xs font-bold text-foreground group-hover:text-[#a44a00] transition-colors truncate">
-                  {cat.title}
-                </span>
-                <span className="block text-[11px] text-muted truncate mt-0.5">
-                  {cat.subtitle}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* 2. Curated Featured Projects (Fixed 2 Highlights Side-by-Side) */}
-        <div className="border-t border-line pt-3">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-muted">
-              Sorotan Pilihan
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5">
-            {featuredProjects.map((project) => (
-              <Link
-                key={project.id}
-                href={`/technology?project=${project.id}#selected-work`}
-                onClick={onClose}
-                className="group flex flex-col rounded-xl border border-line bg-white overflow-hidden hover:border-[#a44a00] hover:shadow-md transition-all"
-              >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#f0eee6]">
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    fill
-                    sizes="200px"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-2.5 min-w-0">
-                  <h4 className="text-xs font-bold text-foreground truncate group-hover:text-[#a44a00] transition-colors">
-                    {project.name}
-                  </h4>
-                  <p className="text-[11px] text-muted truncate mt-0.5">
-                    {project.category.split("/")[0].trim()}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Footer Link */}
-        <div className="mt-3.5 -mx-5 -mb-5 border-t border-line bg-[#faf9f5] px-5 py-2.5 text-center">
-          <Link
-            href="/technology#selected-work"
-            onClick={onClose}
-            className="group inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-foreground"
+            <Icon name={ecosystemIcons[ecosystem.id]} size={18} />
+            <span>{ecosystem.name}</span>
+          </button>
+        ))}
+      </div>
+      <div className="portfolio-menu-panels" data-status={active.status}>
+        {ecosystems.map((ecosystem, index) => (
+          <div
+            key={ecosystem.id}
+            id={`${id}-panel-${ecosystem.id}`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-${ecosystem.id}`}
+            hidden={index !== activeIndex}
+            inert={index !== activeIndex}
+            className={`portfolio-menu-panel portfolio-menu-${ecosystem.id}`}
           >
-            <Icon name="browser" size={14} />
-            <span>Lihat Semua Portfolio &amp; Demo Website</span>
-            <Icon name="arrow-right" size={13} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
+            {ecosystem.status === "coming-soon" ? (
+              <div className="portfolio-menu-availability">
+                <h2 className="text-xl font-semibold tracking-tight text-foreground">{ecosystem.name}</h2>
+                <p className="mt-1 text-sm font-semibold text-foreground">{copy.comingSoon}</p>
+                <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-muted">{ecosystem.description}</p>
+                <Link href={ecosystem.href} onClick={onClose} className="portfolio-menu-link mt-3">
+                  {ecosystem.link}
+                  <Icon name="arrow-right" size={16} />
+                </Link>
+              </div>
+            ) : (
+              <>
+                <div className="portfolio-menu-categories">
+                  {ecosystem.categories.map((category) => (
+                    <Link key={category.title} href={category.href} onClick={onClose} className="portfolio-menu-category">
+                      <Icon name={category.icon} size={16} className="mt-0.5 shrink-0" />
+                      <span>
+                        <span className="block text-xs font-semibold text-foreground">{category.title}</span>
+                        <span className="mt-0.5 block text-[11px] text-muted">{category.description}</span>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                {ecosystem.featured.length > 0 && (
+                  <div className="mt-2.5 border-t border-line pt-2.5">
+                    <p className="mb-2 text-xs font-semibold text-muted">{copy.featured}</p>
+                    <div className="portfolio-menu-projects">
+                      {ecosystem.featured.map((project) => (
+                        <Link key={project.href} href={project.href} onClick={onClose} className="portfolio-menu-project">
+                          <span className="portfolio-menu-preview">
+                            <Image
+                              src={project.image}
+                              alt=""
+                              fill
+                              sizes={mobile ? "56px" : "200px"}
+                              className="object-cover object-top"
+                            />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-xs font-semibold text-foreground">{project.name}</span>
+                            <span className="block text-[11px] text-muted">{project.category}</span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <Link href={ecosystem.href} onClick={onClose} className="portfolio-menu-link mt-2.5">
+                  {ecosystem.link}
+                  <Icon name="arrow-right" size={16} />
+                </Link>
+              </>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

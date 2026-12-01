@@ -151,7 +151,7 @@ export const technologyServices: readonly ServiceOffering[] = [
     title: "Perawatan Website",
     tagline: "Pembaruan konten berkala, backup rutin, dan dukungan teknis sesuai kesepakatan.",
     startingPrice: 500_000,
-    priceDisplay: "Mulai Rp500rb / bln",
+    priceDisplay: "Mulai Rp500.000/bulan",
     billingPeriod: "monthly",
     status: "draft_pending_business_approval",
     deliverables: [

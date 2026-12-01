@@ -1,4 +1,4 @@
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 
 interface FaqItem {
   question: string;
@@ -78,9 +78,7 @@ export function TechnologyFaq({
             <details key={faq.question} className="tech-faq-item">
               <summary className="tech-faq-summary">
                 <span className="faq-question-text">{faq.question}</span>
-                <span className="faq-chevron" aria-hidden="true">
-                  +
-                </span>
+                <Icon name="plus" className="faq-chevron" />
               </summary>
               <div className="tech-faq-content">
                 <p>{faq.answer}</p>

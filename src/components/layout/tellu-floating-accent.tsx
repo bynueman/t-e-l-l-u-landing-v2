@@ -14,6 +14,10 @@ interface TelluFloatingAccentProps {
   className?: string;
   /** Custom baseline resting opacity (default 0.22) */
   idleOpacity?: number;
+  /** Deterministic static rotation angle in degrees */
+  rotation?: number;
+  /** Deterministic static scale factor */
+  scale?: number;
 }
 
 export function TelluFloatingAccent({
@@ -21,6 +25,8 @@ export function TelluFloatingAccent({
   tone,
   className = "",
   idleOpacity,
+  rotation = 0,
+  scale = 1,
 }: TelluFloatingAccentProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const innerRef = useRef<HTMLSpanElement>(null);
@@ -177,6 +183,11 @@ export function TelluFloatingAccent({
     };
   }, [baseOpacity]);
 
+  const poseStyle =
+    rotation !== 0 || scale !== 1
+      ? { transform: `rotate(${rotation}deg) scale(${scale})` }
+      : undefined;
+
   return (
     <span
       ref={containerRef}
@@ -184,10 +195,13 @@ export function TelluFloatingAccent({
       className={`tellu-accent ${className}`}
       data-brand-parallax
       data-tone={resolvedTone}
+      data-rotation={rotation !== 0 ? rotation : undefined}
     >
       <span ref={innerRef} className="tellu-ornament-inner block w-full h-full relative">
-        <span ref={monoRef} className="tellu-ornament-mono" />
-        <span ref={colorRef} className="tellu-ornament-color" />
+        <span className="tellu-ornament-pose" style={poseStyle}>
+          <span ref={monoRef} className="tellu-ornament-mono" />
+          <span ref={colorRef} className="tellu-ornament-color" />
+        </span>
       </span>
     </span>
   );

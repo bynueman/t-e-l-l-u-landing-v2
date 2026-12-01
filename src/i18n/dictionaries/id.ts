@@ -6,6 +6,13 @@ export const hero = {
     "Mau konten yang lebih menarik?",
     "Perlu software untuk usahamu?"
   ],
+  "typingShowcase": [
+    ["tentang TELLU dan layanannya", "neutral"],
+    ["jasa pembuatan website profesional", "technology"],
+    ["jasa branding dan desain konten", "creative"],
+    ["agensi social media management", "creative"],
+    ["sistem manajemen bisnis custom", "business"]
+  ],
   "description": "TELLU membantu kamu membangun website profesional, mengembangkan identitas brand, dan menyiapkan sistem digital sesuai kebutuhan bisnismu.",
   "stage": "Jelajahi apa yang kami kerjakan",
   "scroll": "Kenali TELLU",
@@ -23,6 +30,7 @@ export const hero = {
 
 export const search = {
   "placeholder": "Cari layanan, mis. buat website...",
+  "placeholderPrefix": "Cari layanan, mis.",
   "label": "Cari layanan TELLU",
   "submit": "Cari layanan",
   "empty": "Ketik layanan atau kebutuhan yang ingin kamu cari terlebih dahulu.",
@@ -55,7 +63,44 @@ export const shared = {
   "start": "Cari layanan yang sesuai"
 } as const;
 
+export const footer = {
+  "title": "Punya ide?",
+  "accent": "Mari wujudkan.",
+  "description": "Satu ekosistem digital untuk membangun brand, website, dan sistem bisnismu.",
+  "start": "Mulai proyek",
+  "explore": "Jelajahi",
+  "ecosystem": "Ekosistem",
+  "contact": "Kontak",
+  "backToTop": "Kembali ke atas",
+  "copyEmail": "Salin alamat email",
+  "emailCopied": "Email disalin",
+  "emailCopyFailed": "Gagal menyalin. Salin alamat email secara manual.",
+  "whatsapp": "Chat dengan TELLU di WhatsApp",
+  "instagram": "TELLU di Instagram",
+} as const;
+
 export const portfolio = {
+  "navigation": {
+    "title": "Eksplorasi portfolio",
+    "featured": "Sorotan pilihan",
+    "all": "Lihat semua portfolio",
+    "comingSoon": "Segera hadir.",
+    "categories": {
+      "companyProfile": { "title": "Company Profile", "description": "Website institusi & bisnis" },
+      "ecommerce": { "title": "Katalog & E-Commerce", "description": "Toko online & booking" },
+      "webApp": { "title": "Web App & SaaS", "description": "Sistem & platform digital" },
+      "revamp": { "title": "Website Revamp", "description": "Pembaruan arsitektur & SEO" }
+    },
+    "creative": {
+      "description": "Portfolio branding, desain visual, dan produksi konten sedang kami siapkan.",
+      "link": "Lihat halaman Creative"
+    },
+    "business": {
+      "description": "Portfolio software, sistem digital, dan solusi operasional bisnis sedang kami siapkan.",
+      "link": "Lihat halaman Business"
+    }
+  },
+  "uniprimeDescription": "Website company profile PT Unity Prime Indonesia yang menampilkan solusi perlindungan aus untuk industri, termasuk material hardfacing dan pelat tahan aus, serta profil perusahaan yang dapat diunduh.",
   "carousel": "slideshow",
   "slide": "slide",
   "previous": "Proyek sebelumnya",
@@ -90,11 +135,76 @@ export const home = {
     "Software & SaaS bisnis"
   ],
   "aboutLabel": "TELLU / Tentang kami",
-  "aboutTitle": "Tiga bidang. Satu titik mulai.",
-  "aboutText": "Berbasis di Yogyakarta, TELLU menggabungkan layanan jasa pembuatan website, branding dan konten kreatif, serta pengembangan software bisnis dalam satu tim yang saling terhubung.",
+  "aboutTitle": "Tentang Kami",
+  "aboutEntityPrefix": "TELLU (PT. TELLU Teknologi Utama)",
+  "aboutText": "adalah digital agency berbasis di Yogyakarta yang mengerjakan pembuatan website, branding dan konten media sosial, serta pengembangan software operasional bisnis. Seluruh layanan kami terbagi dalam tiga divisi: Technology, Creative, dan Business.",
+  "aboutHighlights": [
+    [
+      "Technology",
+      "Website, revamp & domain",
+      "browser",
+      "technology"
+    ],
+    [
+      "Creative",
+      "Branding & media sosial",
+      "palette",
+      "creative"
+    ],
+    [
+      "Business",
+      "Software & SaaS operasional",
+      "workflow",
+      "business"
+    ],
+    [
+      "PT. TELLU",
+      "Teknologi Utama",
+      "shield",
+      "neutral"
+    ],
+    [
+      "Yogyakarta",
+      "Melayani bisnis Indonesia",
+      "map-pin",
+      "neutral"
+    ],
+    [
+      "Terintegrasi",
+      "Satu tim, tiga divisi",
+      "layers",
+      "neutral"
+    ]
+  ],
   "servicesLabel": "Technology · Creative · Business",
   "servicesTitle": "Jelajahi layanan sesuai kebutuhanmu.",
   "servicesText": "Temukan layanan website, komunikasi brand, dan sistem kerja bisnis dalam satu tempat.",
+  "servicesShowcase": [
+    [
+      "01",
+      "Technology",
+      "Bangun kehadiran digital bisnismu melalui website profesional, revamp website, domain, hosting, dan perawatan teknis.",
+      "Jelajahi Technology",
+      "/technology",
+      "technology"
+    ],
+    [
+      "02",
+      "Creative",
+      "Perkuat identitas brand dan komunikasi bisnismu melalui desain visual, produksi konten, dan pengelolaan media sosial.",
+      "Jelajahi Creative",
+      "/creative",
+      "creative"
+    ],
+    [
+      "03",
+      "Business",
+      "Sederhanakan operasional bisnismu melalui sistem digital, software, dan solusi SaaS yang sesuai dengan kebutuhan.",
+      "Jelajahi Business",
+      "/business",
+      "business"
+    ]
+  ],
   "workLabel": "Portfolio / Technology",
   "workTitle": "Proyek website yang sudah berjalan.",
   "workText": "Lihat beberapa website yang telah kami kerjakan, lengkap dengan tampilan pratinjau dan tautan ke website aslinya.",
@@ -117,7 +227,6 @@ export const home = {
     "Software · SaaS bisnis"
   ],
   "workProvenance": "Portofolio pilihan dari divisi TELLU Technology.",
-  "sceneCaption": "Satu tempat untuk mulai",
   "storyLabels": [
     "Bangun website bisnismu",
     "Rapikan cerita brand-mu",
@@ -254,20 +363,30 @@ export const technology = {
       "Ya, melalui bagian Portfolio. Kamu bisa membuka Demo Website untuk situs yang mendukung embed atau mengunjungi website aslinya."
     ]
   ],
-  "title": "Website yang pas untuk bisnismu.",
-  "description": "Jasa pembuatan website profesional untuk UMKM, perusahaan, dan bisnis yang ingin membangun website baru atau memperbarui website lama.",
+  "hero": {
+    "title": "Website profesional untuk bisnismu.",
+    "description": "Jasa pembuatan website, dari landing page hingga profil perusahaan.",
+    "capabilities": ["Desain web", "Pengembangan", "Revamp website", "Fondasi SEO", "Domain & hosting", "Perawatan"],
+    "consultation": "Konsultasikan Kebutuhanmu",
+    "estimator": "Hitung Estimasi Biaya",
+    "gallery": "Pratinjau Portfolio website TELLU",
+    "galleryKeyboard": "Gunakan tombol panah kiri dan kanan untuk berpindah proyek. Ketuk pratinjau untuk menjeda atau melanjutkan putaran.",
+    "galleryPause": "Jeda putaran",
+    "galleryPlay": "Lanjutkan putaran"
+  },
   "stackTitle": "Teknologi yang kami gunakan.",
-  "servicesTitle": "Layanan pembuatan, pembaruan, hingga perawatan website.",
-  "capabilitiesTitle": "Jenis website yang dapat dibangun.",
+  "servicesTitle": "Pembuatan dan perawatan website",
+  "capabilitiesTitle": "Jenis website yang kami buat",
   "workTitle": "Portfolio website pilihan.",
   "packagesTitle": "Pilih paket website untuk bisnismu.",
   "estimatorTitle": "Hitung estimasi biaya websitemu.",
-  "processTitle": "Alur pengerjaan dari konsultasi hingga tayang.",
+  "processTitle": "Cara kami mengerjakan websitemu",
   "faqTitle": "Pertanyaan yang sering diajukan.",
-  "contactTitle": "Siap mendiskusikan website bisnismu?",
+  "contactTitle": "Siap membangun website untuk bisnismu?",
   "workDescription": "Pilih proyek untuk melihat pratinjau tampilan, mencoba Demo Website, atau membuka situs aslinya.",
   "packagesDescription": "Pilihan paket sebagai acuan awal sebelum konsultasi, mulai dari landing page satu halaman hingga website dengan fungsi khusus.",
-  "contactDescription": "Konsultasikan kebutuhan website lewat WhatsApp, hitung simulasi biaya, atau cari layanan yang kamu butuhkan.",
+  "contactDescription": "Ceritakan kebutuhanmu. Kami bantu menentukan solusi website yang tepat.",
+  "contactWhatsApp": "Konsultasi WhatsApp",
   "explore": "Jelajahi layanan",
   "work": "Lihat portfolio",
   "discuss": "Diskusikan kebutuhan",
@@ -312,7 +431,7 @@ export const technology = {
 } as const;
 
 export const metadata = {
-  "title": "TELLU — Digital Agency, Jasa Website & Solusi Bisnis",
+  "title": "TELLU | Digital Agency, Jasa Website & Solusi Bisnis",
   "description": "TELLU adalah digital agency di Yogyakarta yang melayani jasa pembuatan website profesional, branding, pengelolaan media sosial, dan software bisnis."
 } as const;
 

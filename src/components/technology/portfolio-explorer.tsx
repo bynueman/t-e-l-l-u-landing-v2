@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { technologyProjects } from "@/lib/technology-portfolio";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 
 function subscribeReducedMotion(callback: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -66,7 +66,6 @@ function ProjectPreview({ initialSelected = technologyProjects[0].id }: { initia
   const [live, setLive] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [revision, setRevision] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
 
   const prefersReducedMotion = useSyncExternalStore(
@@ -88,9 +87,9 @@ function ProjectPreview({ initialSelected = technologyProjects[0].id }: { initia
     setLive(false);
   }, [totalProjects]);
 
-  // Auto-advancing slideshow timer (pauses on hover, user pause, live preview, or reduced motion)
+  // Auto-advancing slideshow timer (pauses on hover, live preview, or reduced motion)
   useEffect(() => {
-    const shouldAutoplay = !live && !userPaused && !hovered && isTabVisible && !prefersReducedMotion;
+    const shouldAutoplay = !live && !hovered && isTabVisible && !prefersReducedMotion;
 
     if (!shouldAutoplay) {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -104,7 +103,7 @@ function ProjectPreview({ initialSelected = technologyProjects[0].id }: { initia
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [live, userPaused, hovered, isTabVisible, prefersReducedMotion, goToNextSlide]);
+  }, [live, hovered, isTabVisible, prefersReducedMotion, goToNextSlide]);
 
   useGSAP(
     () => {
@@ -183,17 +182,6 @@ function ProjectPreview({ initialSelected = technologyProjects[0].id }: { initia
             </button>
           </div>
           <div className="flex items-center gap-3 !border-0 !bg-transparent !p-0">
-            {!live && (
-              <button
-                type="button"
-                aria-label={userPaused ? "Lanjutkan putaran portfolio" : "Jeda putaran portfolio"}
-                aria-pressed={userPaused}
-                onClick={() => setUserPaused((p) => !p)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full !border !border-line !bg-white !p-0 text-foreground hover:!border-foreground"
-              >
-                <Icon name={userPaused ? "play" : "pause"} size={13} />
-              </button>
-            )}
             <a
               href={project.url}
               target="_blank"
@@ -296,7 +284,7 @@ function ProjectPreview({ initialSelected = technologyProjects[0].id }: { initia
                 onClick={() => setLive(false)}
                 className="button-outline text-sm inline-flex items-center gap-1.5"
               >
-                <Icon name="arrow-left" size={15} />
+                <Icon name="arrow-left" size={16} />
                 <span>{copy.back}</span>
               </button>
               <a

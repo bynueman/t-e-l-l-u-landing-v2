@@ -7,6 +7,13 @@ export const hero = {
     "Ready for clearer content?",
     "Need software for your operations?"
   ],
+  "typingShowcase": [
+    ["about TELLU and our ecosystem", "neutral"],
+    ["professional business website development", "technology"],
+    ["brand identity and creative content", "creative"],
+    ["social media management agency", "creative"],
+    ["custom business operations software", "business"]
+  ],
   "description": "TELLU helps you build a professional website, shape your brand identity, and set up digital systems tailored to your business needs.",
   "stage": "Explore what we do",
   "scroll": "Get to know TELLU",
@@ -24,6 +31,7 @@ export const hero = {
 
 export const search = {
   "placeholder": "Search services, e.g. build a website...",
+  "placeholderPrefix": "Search services, e.g.",
   "label": "Search TELLU services",
   "submit": "Find services",
   "empty": "Enter the service or need you are looking for first.",
@@ -56,7 +64,44 @@ export const shared = {
   "start": "Find the right service"
 } satisfies Dictionary["shared"];
 
+export const footer = {
+  "title": "Have an idea?",
+  "accent": "Let’s build it.",
+  "description": "One digital ecosystem to build your brand, website, and business systems.",
+  "start": "Start a project",
+  "explore": "Explore",
+  "ecosystem": "Ecosystem",
+  "contact": "Contact",
+  "backToTop": "Back to top",
+  "copyEmail": "Copy email address",
+  "emailCopied": "Email copied",
+  "emailCopyFailed": "Couldn’t copy. Copy the email address manually.",
+  "whatsapp": "Chat with TELLU on WhatsApp",
+  "instagram": "TELLU on Instagram",
+} satisfies Dictionary["footer"];
+
 export const portfolio = {
+  "navigation": {
+    "title": "Explore the portfolio",
+    "featured": "Featured projects",
+    "all": "View the full portfolio",
+    "comingSoon": "Coming soon.",
+    "categories": {
+      "companyProfile": { "title": "Company Profile", "description": "Websites for businesses and institutions" },
+      "ecommerce": { "title": "Catalog & E-Commerce", "description": "Online stores and booking" },
+      "webApp": { "title": "Web App & SaaS", "description": "Digital systems and platforms" },
+      "revamp": { "title": "Website Revamp", "description": "Website architecture and SEO updates" }
+    },
+    "creative": {
+      "description": "We’re preparing our portfolio of branding, visual design, and content production.",
+      "link": "Visit the Creative page"
+    },
+    "business": {
+      "description": "We’re preparing our portfolio of software, digital systems, and tools for business operations.",
+      "link": "Visit the Business page"
+    }
+  },
+  "uniprimeDescription": "PT Unity Prime Indonesia’s company profile website presents industrial wear protection solutions, including hardfacing materials and wear plates, and offers a downloadable company profile.",
   "carousel": "carousel",
   "slide": "slide",
   "previous": "Previous project",
@@ -91,11 +136,76 @@ export const home = {
     "Business software & SaaS"
   ],
   "aboutLabel": "TELLU / About us",
-  "aboutTitle": "Three capabilities. One place to start.",
-  "aboutText": "Based in Yogyakarta, TELLU brings together website development, branding and creative content, and business software in one connected team.",
+  "aboutTitle": "About Us",
+  "aboutEntityPrefix": "TELLU (PT. TELLU Teknologi Utama)",
+  "aboutText": "is a digital agency based in Yogyakarta focusing on website development, branding and social media content, as well as business operations software. Our services are organized across three divisions: Technology, Creative, and Business.",
+  "aboutHighlights": [
+    [
+      "Technology",
+      "Websites, revamps & domains",
+      "browser",
+      "technology"
+    ],
+    [
+      "Creative",
+      "Branding & social media",
+      "palette",
+      "creative"
+    ],
+    [
+      "Business",
+      "Operational software & SaaS",
+      "workflow",
+      "business"
+    ],
+    [
+      "PT. TELLU",
+      "Teknologi Utama",
+      "shield",
+      "neutral"
+    ],
+    [
+      "Yogyakarta",
+      "Serving Indonesian businesses",
+      "map-pin",
+      "neutral"
+    ],
+    [
+      "Integrated",
+      "One team, three divisions",
+      "layers",
+      "neutral"
+    ]
+  ],
   "servicesLabel": "Technology · Creative · Business",
   "servicesTitle": "Explore services built around your needs.",
   "servicesText": "Find website, brand communication, and business system services in one place.",
+  "servicesShowcase": [
+    [
+      "01",
+      "Technology",
+      "Build your digital presence with a professional website, website revamp, domain, hosting, and technical care.",
+      "Explore Technology",
+      "/technology",
+      "technology"
+    ],
+    [
+      "02",
+      "Creative",
+      "Strengthen your brand identity and business communication through visual design, content production, and social media management.",
+      "Explore Creative",
+      "/creative",
+      "creative"
+    ],
+    [
+      "03",
+      "Business",
+      "Streamline your business operations with digital systems, custom software, and SaaS solutions tailored to your workflow.",
+      "Explore Business",
+      "/business",
+      "business"
+    ]
+  ],
   "workLabel": "Portfolio / Technology",
   "workTitle": "Websites already in production.",
   "workText": "Review website projects we have delivered, complete with previews and direct links to the live sites.",
@@ -118,7 +228,6 @@ export const home = {
     "Software · Business SaaS"
   ],
   "workProvenance": "Selected projects from the TELLU Technology division.",
-  "sceneCaption": "One place to start",
   "storyLabels": [
     "Build your business website",
     "Shape your brand presence",
@@ -255,20 +364,30 @@ export const technology = {
       "Yes, in the Portfolio section. Launch Demo Website where embedding is supported, or open the original live sites."
     ]
   ],
-  "title": "A website that fits your business.",
-  "description": "Professional website development for SMEs, companies, and businesses looking to build a new site or revamp an existing one.",
+  "hero": {
+    "title": "A professional website for your business.",
+    "description": "Website design and development, from landing pages to company profiles.",
+    "capabilities": ["Web Design", "Development", "Website Revamp", "SEO Foundations", "Domains & Hosting", "Maintenance"],
+    "consultation": "Discuss Your Project",
+    "estimator": "Estimate Website Costs",
+    "gallery": "TELLU website portfolio previews",
+    "galleryKeyboard": "Use the left and right arrow keys to browse projects. Tap the preview to pause or resume rotation.",
+    "galleryPause": "Pause rotation",
+    "galleryPlay": "Resume rotation"
+  },
   "stackTitle": "Technologies we build with.",
-  "servicesTitle": "Website development, revamp, and ongoing care.",
-  "capabilitiesTitle": "Types of websites we build.",
+  "servicesTitle": "Website development and maintenance",
+  "capabilitiesTitle": "Types of websites we build",
   "workTitle": "Selected website portfolio.",
   "packagesTitle": "Choose the right website package.",
   "estimatorTitle": "Estimate your website budget.",
-  "processTitle": "Workflow from consultation to launch.",
+  "processTitle": "How we build your website",
   "faqTitle": "Frequently asked questions.",
-  "contactTitle": "Ready to discuss your business website?",
+  "contactTitle": "Ready to build a website for your business?",
   "workDescription": "Select a project to inspect the preview, try Demo Website, or visit the original site.",
   "packagesDescription": "Reference packages for initial planning, from single-page landing pages to custom websites.",
-  "contactDescription": "Discuss your website needs on WhatsApp, try the cost estimator, or search for the right service.",
+  "contactDescription": "Tell us what you need. We’ll help you find the right solution for your website.",
+  "contactWhatsApp": "Consult on WhatsApp",
   "explore": "Explore services",
   "work": "View portfolio",
   "discuss": "Discuss your needs",
@@ -313,7 +432,7 @@ export const technology = {
 } satisfies Dictionary["technology"];
 
 export const metadata = {
-  "title": "TELLU — Digital Agency, Web Development & Business Software",
+  "title": "TELLU | Digital Agency, Web Development & Business Software",
   "description": "TELLU is a digital agency in Yogyakarta offering website development, branding, social media management, and business software."
 } satisfies Dictionary["metadata"];
 

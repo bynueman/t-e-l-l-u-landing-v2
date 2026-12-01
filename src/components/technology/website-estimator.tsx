@@ -8,7 +8,8 @@ import {
   buildConsultationInquiryMessage,
   formatRupiah,
 } from "@/lib/technology-pricing";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { Icon, type IconName } from "@/components/ui/public-icon";
+import { SocialGlyph } from "@/components/ui/social-glyph";
 
 interface WebsiteEstimatorProps {
   title?: string;
@@ -212,7 +213,7 @@ export function WebsiteEstimator({
                     <Icon name="browser" size={22} />
                   </div>
                   <div className={`estimator-radio-indicator ${category === "baru" ? "active" : ""}`}>
-                    {category === "baru" && <Icon name="check" size={13} />}
+                    {category === "baru" && <Icon name="check" size={16} />}
                   </div>
                 </div>
                 <div className="mt-3">
@@ -239,7 +240,7 @@ export function WebsiteEstimator({
                     <Icon name="refresh" size={22} />
                   </div>
                   <div className={`estimator-radio-indicator ${category === "revamp" ? "active" : ""}`}>
-                    {category === "revamp" && <Icon name="check" size={13} />}
+                    {category === "revamp" && <Icon name="check" size={16} />}
                   </div>
                 </div>
                 <div className="mt-3">
@@ -281,7 +282,7 @@ export function WebsiteEstimator({
                   >
                     <div className="flex items-start gap-3.5 flex-1 text-left min-w-0">
                       <div className={`estimator-radio-indicator mt-0.5 ${isSelected ? "active" : ""}`}>
-                        {isSelected && <Icon name="check" size={13} />}
+                        {isSelected && <Icon name="check" size={16} />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -344,7 +345,7 @@ export function WebsiteEstimator({
                         <Icon name={iconName} size={18} />
                       </div>
                       <div className={`estimator-checkbox-box ${isSelected ? "checked" : ""} ${isInherentlyIncluded ? "locked" : ""}`}>
-                        {isSelected && <Icon name="check" size={12} />}
+                        {isSelected && <Icon name="check" size={16} />}
                       </div>
                     </div>
 
@@ -388,7 +389,7 @@ export function WebsiteEstimator({
                 onClick={handleReset}
                 className="estimator-reset-btn inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-foreground transition-colors"
               >
-                <Icon name="reset" size={14} />
+                <Icon name="reset" size={16} />
                 <span>Atur Ulang Pilihan</span>
               </button>
             </div>
@@ -399,14 +400,16 @@ export function WebsiteEstimator({
         <aside className="tech-estimator-summary" aria-labelledby="estimator-summary-heading">
           <div className="estimator-summary-panel">
             {/* Summary Top Bar */}
-            <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <Icon name="calculator" size={15} className="text-[#ffaa66]" />
-                <h3 id="estimator-summary-heading" className="text-xs uppercase tracking-wider text-white/80 font-bold">
+            <div className="estimator-summary-header">
+              <div className="estimator-summary-title-group">
+                <span className="estimator-summary-icon" aria-hidden="true">
+                  <Icon name="calculator" size={18} />
+                </span>
+                <h3 id="estimator-summary-heading" className="estimator-summary-title">
                   Estimasi Biaya Proyekmu
                 </h3>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#a44a00]/40 text-[#ffbe88] border border-[#a44a00]/60">
+              <span className="estimator-category-badge">
                 {category === "baru" ? "Website Baru" : "Revamp Website"}
               </span>
             </div>
@@ -426,7 +429,7 @@ export function WebsiteEstimator({
               {estimate.monthlyTotal > 0 && (
                 <div className="mt-2.5 p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
                   <span className="text-white/70 flex items-center gap-1.5">
-                    <Icon name="wrench" size={13} className="text-[#ffaa66]" />
+                    <Icon name="wrench" size={16} className="text-[#ffaa66]" />
                     <span>Biaya Perawatan Berkala:</span>
                   </span>
                   <strong className="text-white font-bold tabular-nums">
@@ -478,7 +481,7 @@ export function WebsiteEstimator({
                 onClick={handleConsultation}
                 className="button-primary w-full justify-center !min-h-12 text-sm font-bold inline-flex items-center gap-2 !bg-[#c24d00] hover:!bg-[#a84200] text-white shadow-lg shadow-black/30"
               >
-                <Icon name="whatsapp" size={17} />
+                <SocialGlyph name="whatsapp-white" />
                 <span>Konsultasikan via WhatsApp</span>
               </button>
               <button
@@ -486,7 +489,7 @@ export function WebsiteEstimator({
                 onClick={handleCopyEstimate}
                 className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/[0.12]"
               >
-                <Icon name={copied ? "check" : "copy"} size={15} />
+                <Icon name={copied ? "check" : "copy"} size={16} />
                 <span>{copied ? "Ringkasan Estimasi Tersalin" : "Salin Ringkasan Estimasi"}</span>
               </button>
             </div>

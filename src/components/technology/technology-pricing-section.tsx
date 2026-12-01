@@ -1,13 +1,60 @@
 "use client";
 
-import { useState } from "react";
-import { Icon } from "@/components/ui/icon";
+import { useState, type KeyboardEvent } from "react";
+import { Icon, type IconName } from "@/components/ui/public-icon";
 import {
   websiteBaruPackages,
   revampPackages,
   packageComparisonRows,
   PRICING_DISCLAIMER,
+  technologyServices,
+  type PricingFeature,
 } from "@/lib/technology-pricing";
+
+const maintenance = technologyServices.find((service) => service.id === "maintenance");
+const categories = ([
+  { id: "baru", label: "Website Baru" },
+  { id: "revamp", label: "Revamp Website" },
+  { id: "maintenance", label: "Maintenance" },
+] as const).filter(({ id }) => id !== "maintenance" || maintenance);
+const packageIcons = ["browser", "layers", "code"] as const;
+
+function PackageMark({ icon, label }: { icon: IconName; label: string }) {
+  return (
+    <div className="tech-card-mark">
+      <span className="tech-card-glyph"><Icon name={icon} size={20} /></span>
+      <span className="tech-card-kind">{label}</span>
+    </div>
+  );
+}
+
+function PackagePrice({ label }: { label: string }) {
+  const startsAt = label.startsWith("Mulai ");
+  const [amount, interval] = (startsAt ? label.slice("Mulai ".length) : label).split("/");
+  return (
+    <div className="tech-card-price">
+      {startsAt && <span className="tech-card-price-prefix">Mulai</span>}
+      <span className="tech-card-amount">{amount}<sup>*</sup></span>
+      {interval && <span className="tech-card-price-prefix">/{interval}</span>}
+    </div>
+  );
+}
+
+function PackageFeatures({ features }: { features: readonly PricingFeature[] }) {
+  return (
+    <ul className="features-list">
+      {features.map((feature) => (
+        <li key={feature.text} className={feature.included ? "included" : "excluded"}>
+          <span className="feat-icon" aria-hidden="true">
+            <Icon name={feature.included ? "check" : "x"} size={16} />
+          </span>
+          {!feature.included && <span className="sr-only">Tidak termasuk</span>}
+          <span className={feature.highlight ? "font-semibold text-foreground" : ""}>{feature.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const PACKAGE_TO_ESTIMATOR: Record<string, { category: "baru" | "revamp"; tierId: string }> = {
   starter: { category: "baru", tierId: "baru-1" },
@@ -20,13 +67,29 @@ const PACKAGE_TO_ESTIMATOR: Record<string, { category: "baru" | "revamp"; tierId
 
 export function TechnologyPricingSection({
   title = "Pilih paket website untuk bisnismu.",
-  description = "Pilihan paket sebagai acuan awal sebelum konsultasi, mulai dari landing page satu halaman hingga website dengan fungsi khusus.",
+  description = "Bandingkan paket pembuatan, pembaruan, dan perawatan website sebelum konsultasi.",
 }: {
   title?: string;
   description?: string;
 }) {
-  const [activeCategory, setActiveCategory] = useState<"baru" | "revamp">("baru");
+  const [activeCategory, setActiveCategory] = useState<"baru" | "revamp" | "maintenance">("baru");
   const [showComparison, setShowComparison] = useState(false);
+
+  function navigateTabs(event: KeyboardEvent<HTMLDivElement>) {
+    const index = categories.findIndex(({ id }) => id === activeCategory);
+    const count = categories.length;
+    let target: number;
+    switch (event.key) {
+      case "ArrowLeft": target = (index - 1 + count) % count; break;
+      case "ArrowRight": target = (index + 1) % count; break;
+      case "Home": target = 0; break;
+      case "End": target = count - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setActiveCategory(categories[target].id);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[target]?.focus();
+  }
 
   function selectPackageInEstimator(packageId: string) {
     const preset = PACKAGE_TO_ESTIMATOR[packageId];
@@ -38,153 +101,97 @@ export function TechnologyPricingSection({
     <section id="packages" className="tech-pricing-section page-container section-space" aria-labelledby="tech-pricing-heading">
       <span id="pricing" className="scroll-mt-28" aria-hidden="true" />
 
-      <div data-reveal className="tech-section-heading">
-        <h2 id="tech-pricing-heading" className="display">
-          {title}
-        </h2>
+      <div data-reveal className="tech-pricing-intro">
+        <h2 id="tech-pricing-heading" className="display">{title}</h2>
         <p>{description}</p>
-
-        {/* Segmented Control Toggle */}
-        <div className="tech-pricing-toggle-wrap">
-          <div className="tech-pricing-toggle" role="tablist" aria-label="Pilihan kategori paket">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === "baru"}
-              className={`tech-toggle-btn ${activeCategory === "baru" ? "active" : ""}`}
-              onClick={() => setActiveCategory("baru")}
-            >
-              <span>Website Baru</span>
-              <span className="tech-toggle-sub">Mulai Rp1,5 Juta</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === "revamp"}
-              className={`tech-toggle-btn ${activeCategory === "revamp" ? "active" : ""}`}
-              onClick={() => setActiveCategory("revamp")}
-            >
-              <span>Revamp Website</span>
-              <span className="tech-toggle-sub">Mulai Rp2,5 Juta</span>
-            </button>
-          </div>
-        </div>
       </div>
 
-      {/* Website Baru Package Cards */}
-      {activeCategory === "baru" && (
-        <div className="tech-pricing-grid" data-stagger>
-          {websiteBaruPackages.map((pkg) => (
-            <article
-              key={pkg.id}
-              className={`tech-pricing-card ${pkg.popular ? "featured" : ""}`}
-            >
-              {pkg.popular && (
-                <div className="tech-card-popular-badge">
-                  <span>Untuk Bisnis Berkembang</span>
+      <div className="tech-pricing-toggle" role="tablist" aria-label="Pilihan kategori paket" onKeyDown={navigateTabs}>
+        {categories.map(({ id, label }) => (
+          <button
+            key={id}
+            id={`${id}-package-tab`}
+            type="button"
+            role="tab"
+            aria-controls="tech-pricing-panel"
+            aria-selected={activeCategory === id}
+            tabIndex={activeCategory === id ? 0 : -1}
+            className="tech-toggle-btn"
+            onClick={() => setActiveCategory(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div id="tech-pricing-panel" role="tabpanel" aria-labelledby={`${activeCategory}-package-tab`}>
+        {activeCategory === "maintenance" ? (
+          maintenance && (
+            <article className="tech-pricing-card tech-maintenance-card">
+              <header className="tech-pricing-card-top">
+                <PackageMark icon="wrench" label="Bulanan" />
+                <h3 className="tech-card-name">{maintenance.title}</h3>
+                <PackagePrice label={maintenance.priceDisplay} />
+                <p className="tech-card-tagline">{maintenance.tagline}</p>
+              </header>
+              <div className="tech-pricing-card-body">
+                <PackageFeatures features={maintenance.deliverables.map((text) => ({ text, included: true }))} />
+                <div className="tech-card-action">
+                  <a href="#tech-contact" className="button-primary text-sm">
+                    Konsultasi Perawatan Website
+                    <Icon name="arrow-right" size={16} />
+                  </a>
                 </div>
-              )}
-
-              <div className="tech-pricing-card-top">
-                <span className="tech-card-tier-label">{pkg.targetAudience}</span>
-                <h3 className="tech-card-name">{pkg.name}</h3>
-                <p className="tech-card-tagline">{pkg.tagline}</p>
-
-                <div className="tech-card-price-block">
-                  <div className="tech-card-price">{pkg.priceLabel}*</div>
-                  <span className="tech-card-note">{pkg.note}</span>
-                </div>
-              </div>
-
-              <div className="tech-card-meta">
-                <div className="tech-card-meta-item">
-                  <span className="meta-label">Batas Revisi:</span>
-                  <span className="meta-value">{pkg.revisions}</span>
-                </div>
-                <div className="tech-card-meta-item">
-                  <span className="meta-label">Estimasi Waktu:</span>
-                  <span className="meta-value">{pkg.deliveryTimeEstimate}</span>
-                </div>
-              </div>
-
-              <div className="tech-card-features">
-                <p className="features-title">Fitur yang didapatkan:</p>
-                <ul className="features-list">
-                  {pkg.features.map((feat) => (
-                    <li key={feat.text} className={feat.included ? "included" : "excluded"}>
-                      <span className="feat-icon" aria-hidden="true">
-                        {feat.included ? <Icon name="check" size={14} /> : "–"}
-                      </span>
-                      <span className={feat.highlight ? "font-semibold text-foreground" : ""}>
-                        {feat.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="tech-card-action">
-                <a
-                  href="#estimator"
-                  onClick={() => selectPackageInEstimator(pkg.id)}
-                  className={`${pkg.popular ? "button-primary" : "button-outline"} w-full justify-center inline-flex items-center gap-2 text-center text-sm`}
-                >
-                  <span>Hitung Estimasi Paket Ini</span>
-                  <Icon name="calculator" size={16} />
-                </a>
               </div>
             </article>
-          ))}
-        </div>
-      )}
+          )
+        ) : (
+          <div className="tech-pricing-grid" key={activeCategory}>
+            {(activeCategory === "baru" ? websiteBaruPackages : revampPackages).map((pkg, index) => (
+              <article key={pkg.id} className={`tech-pricing-card${pkg.popular ? " featured" : ""}`}>
+                <header className="tech-pricing-card-top">
+                  <PackageMark
+                    icon={pkg.category === "revamp" && index === 0 ? "refresh" : packageIcons[index] ?? "browser"}
+                    label={pkg.popular ? "Rekomendasi" : "Sekali bayar"}
+                  />
+                  <h3 className="tech-card-name">{pkg.name}</h3>
+                  <PackagePrice label={pkg.priceLabel} />
+                  <p className="tech-card-note">
+                    {pkg.popular && "Sekali bayar · "}
+                    {pkg.category === "baru" ? pkg.note : "Cakupan mengikuti audit"}
+                  </p>
+                  <p className="tech-card-tagline">{pkg.tagline}</p>
+                </header>
 
-      {/* Revamp Website Package Cards */}
-      {activeCategory === "revamp" && (
-        <div className="tech-pricing-grid" data-stagger>
-          {revampPackages.map((pkg) => (
-            <article
-              key={pkg.id}
-              className={`tech-pricing-card ${pkg.popular ? "featured" : ""}`}
-            >
-              <div className="tech-pricing-card-top">
-                <span className="tech-card-tier-label">Revamp Website Lama</span>
-                <h3 className="tech-card-name">{pkg.name}</h3>
-                <p className="tech-card-tagline">{pkg.tagline}</p>
+                <div className="tech-pricing-card-body">
+                  <PackageFeatures features={pkg.features.slice(0, 3)} />
+                  <details className="tech-package-details">
+                    <summary>{pkg.category === "baru" ? "Rincian fitur, revisi, dan waktu" : "Rincian fitur"}</summary>
+                    {pkg.category === "baru" && (
+                      <dl className="tech-card-meta">
+                        <div><dt>Batas revisi</dt><dd>{pkg.revisions}</dd></div>
+                        <div><dt>Estimasi pengerjaan</dt><dd>{pkg.deliveryTimeEstimate}</dd></div>
+                      </dl>
+                    )}
+                    <PackageFeatures features={pkg.features.slice(3)} />
+                  </details>
 
-                <div className="tech-card-price-block">
-                  <div className="tech-card-price">{pkg.priceLabel}*</div>
-                  <span className="tech-card-note">Disesuaikan hasil audit website</span>
+                  <div className="tech-card-action">
+                    <a
+                      href="#estimator"
+                      onClick={() => selectPackageInEstimator(pkg.id)}
+                      className={`${pkg.popular ? "button-primary" : "button-outline"} text-sm`}
+                    >
+                      <span>Estimasi {pkg.name}</span>
+                      <Icon name="arrow-right" size={16} />
+                    </a>
+                  </div>
                 </div>
-              </div>
-
-              <div className="tech-card-features">
-                <p className="features-title">Ruang lingkup pembaruan:</p>
-                <ul className="features-list">
-                  {pkg.features.map((feat) => (
-                    <li key={feat.text} className="included">
-                      <span className="feat-icon" aria-hidden="true">
-                        <Icon name="check" size={14} />
-                      </span>
-                      <span>{feat.text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="tech-card-action">
-                <a
-                  href="#estimator"
-                  onClick={() => selectPackageInEstimator(pkg.id)}
-                  className={`${pkg.popular ? "button-primary" : "button-outline"} w-full justify-center inline-flex items-center gap-2 text-center text-sm`}
-                >
-                  <span>Simulasi Biaya Revamp</span>
-                  <Icon name="calculator" size={16} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Feature Comparison Accordion / Toggle */}
       {activeCategory === "baru" && (
@@ -233,10 +240,12 @@ export function TechnologyPricingSection({
                         {typeof row.starter === "boolean" ? (
                           row.starter ? (
                             <span className="inline-flex justify-center text-[#a44a00]" aria-label="Termasuk">
-                              <Icon name="check" size={15} />
+                              <Icon name="check" size={16} />
                             </span>
                           ) : (
-                            <span className="text-muted" aria-label="Tidak termasuk">–</span>
+                            <span className="text-muted" aria-label="Tidak termasuk">
+                          <Icon name="x" size={16} className="inline-block text-muted/60" />
+                        </span>
                           )
                         ) : (
                           <span className="text-xs">{row.starter}</span>
@@ -246,10 +255,12 @@ export function TechnologyPricingSection({
                         {typeof row.business === "boolean" ? (
                           row.business ? (
                             <span className="inline-flex justify-center text-[#a44a00]" aria-label="Termasuk">
-                              <Icon name="check" size={15} />
+                              <Icon name="check" size={16} />
                             </span>
                           ) : (
-                            <span className="text-muted" aria-label="Tidak termasuk">–</span>
+                            <span className="text-muted" aria-label="Tidak termasuk">
+                          <Icon name="x" size={16} className="inline-block text-muted/60" />
+                        </span>
                           )
                         ) : (
                           <span className="text-xs font-semibold">{row.business}</span>
@@ -259,10 +270,12 @@ export function TechnologyPricingSection({
                         {typeof row.enterprise === "boolean" ? (
                           row.enterprise ? (
                             <span className="inline-flex justify-center text-[#a44a00]" aria-label="Termasuk">
-                              <Icon name="check" size={15} />
+                              <Icon name="check" size={16} />
                             </span>
                           ) : (
-                            <span className="text-muted" aria-label="Tidak termasuk">–</span>
+                            <span className="text-muted" aria-label="Tidak termasuk">
+                          <Icon name="x" size={16} className="inline-block text-muted/60" />
+                        </span>
                           )
                         ) : (
                           <span className="text-xs">{row.enterprise}</span>

@@ -1,49 +1,27 @@
 import Link from "next/link";
 import { getHomepageBlogHighlight, type PublicBlogPost } from "@/lib/blog";
-import { Icon } from "@/components/ui/icon";
-
-function getCategoryAccent(ecosystem: PublicBlogPost["ecosystem"], category: string) {
-  const key = ecosystem ?? category;
-  if (key === "creative") {
-    return {
-      pill: "bg-[#f5fae8] text-[#4c630e] border-[#e2f0b8]",
-      dot: "bg-[#97b926]",
-      hoverTitle: "group-hover:text-[#4c630e]",
-    };
-  }
-  if (key === "business") {
-    return {
-      pill: "bg-[#f2efff] text-[#5540ba] border-[#ded7fc]",
-      dot: "bg-[#6956dc]",
-      hoverTitle: "group-hover:text-[#5540ba]",
-    };
-  }
-  return {
-    pill: "bg-[#fff2e8] text-[#9a3f00] border-[#ffd8bd]",
-    dot: "bg-[#ee961e]",
-    hoverTitle: "group-hover:text-[#9a3f00]",
-  };
-}
+import { getBlogCategoryTheme } from "@/lib/blog-theme";
+import { Icon } from "@/components/ui/public-icon";
 
 function ArticleMetaRow({ post }: { post: PublicBlogPost }) {
-  const accent = getCategoryAccent(post.ecosystem, post.category);
+  const accent = getBlogCategoryTheme(post.ecosystem, post.category);
   return (
-    <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted">
-      <span
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold ${accent.pill}`}
-      >
-        <i className={`h-1.5 w-1.5 rounded-full ${accent.dot}`} aria-hidden="true" />
-        {post.categoryLabel}
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-muted">
+      <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1 text-[11.5px] font-semibold tracking-tight text-foreground shadow-[0_1px_2px_rgba(32,33,31,0.03)]">
+        <Icon name={accent.icon} size={16} className={accent.ink} />
+        <span>{post.categoryLabel}</span>
       </span>
-      <span>{post.readingTimeMinutes} mnt baca</span>
-      <span aria-hidden="true">·</span>
-      <time dateTime={post.publishedAtIso}>{post.publishedAt}</time>
+      <span className="inline-flex items-center gap-2 whitespace-nowrap">
+        <span>{post.readingTimeMinutes} mnt baca</span>
+        <span className="text-foreground/25" aria-hidden="true">|</span>
+        <time dateTime={post.publishedAtIso}>{post.publishedAt}</time>
+      </span>
     </div>
   );
 }
 
 function FeaturedArticleBlock({ post }: { post: PublicBlogPost }) {
-  const accent = getCategoryAccent(post.ecosystem, post.category);
+  const accent = getBlogCategoryTheme(post.ecosystem, post.category);
   return (
     <article className="group flex flex-col">
       <Link
@@ -68,7 +46,7 @@ function FeaturedArticleBlock({ post }: { post: PublicBlogPost }) {
         <ArticleMetaRow post={post} />
 
         <h3 className="display mt-3.5 text-2xl sm:text-3xl font-bold leading-tight text-foreground text-balance">
-          <Link href={`/blog/${post.slug}`} className={`transition-colors ${accent.hoverTitle}`}>
+          <Link href={`/blog/${post.slug}`} className={`transition-colors ${accent.hoverText}`}>
             {post.title}
           </Link>
         </h3>
@@ -84,7 +62,7 @@ function FeaturedArticleBlock({ post }: { post: PublicBlogPost }) {
           className="text-link mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm text-foreground"
         >
           <span>Baca Artikel</span>
-          <Icon name="arrow-right" size={14} />
+          <Icon name="arrow-right" size={16} />
         </Link>
       </div>
     </article>
@@ -92,7 +70,7 @@ function FeaturedArticleBlock({ post }: { post: PublicBlogPost }) {
 }
 
 function SupportingArticleItem({ post }: { post: PublicBlogPost }) {
-  const accent = getCategoryAccent(post.ecosystem, post.category);
+  const accent = getBlogCategoryTheme(post.ecosystem, post.category);
   return (
     <article className="group py-6 first:pt-0 last:pb-0">
       <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 sm:items-start">
@@ -113,7 +91,7 @@ function SupportingArticleItem({ post }: { post: PublicBlogPost }) {
         <div className="min-w-0 flex-1">
           <ArticleMetaRow post={post} />
           <h3 className="mt-2.5 text-lg font-bold leading-snug tracking-tight text-foreground text-balance">
-            <Link href={`/blog/${post.slug}`} className={`transition-colors ${accent.hoverTitle}`}>
+            <Link href={`/blog/${post.slug}`} className={`transition-colors ${accent.hoverText}`}>
               {post.title}
             </Link>
           </h3>
@@ -161,7 +139,7 @@ export function BlogHighlight() {
           className="text-link inline-flex items-center gap-1.5 text-xs sm:text-sm text-foreground shrink-0 w-fit"
         >
           <span>Lihat Semua Artikel</span>
-          <Icon name="arrow-right" size={15} />
+          <Icon name="arrow-right" size={16} />
         </Link>
       </div>
 
@@ -192,7 +170,7 @@ export function BlogHighlight() {
             <h3 className="display mt-4 text-2xl sm:text-4xl font-bold leading-tight text-foreground text-balance">
               <Link
                 href={`/blog/${primary.slug}`}
-                className={`transition-colors ${getCategoryAccent(primary.ecosystem, primary.category).hoverTitle}`}
+                className={`transition-colors ${getBlogCategoryTheme(primary.ecosystem, primary.category).hoverText}`}
               >
                 {primary.title}
               </Link>
@@ -207,7 +185,7 @@ export function BlogHighlight() {
               className="text-link mt-6 inline-flex items-center gap-1.5 text-xs sm:text-sm text-foreground"
             >
               <span>Baca Artikel</span>
-              <Icon name="arrow-right" size={14} />
+              <Icon name="arrow-right" size={16} />
             </Link>
           </div>
         </article>

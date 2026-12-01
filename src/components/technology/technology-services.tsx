@@ -1,13 +1,14 @@
-import { Icon, IconBadge } from "@/components/ui/icon";
+import { Icon, IconBadge } from "@/components/ui/public-icon";
+import { technologyServices } from "@/lib/technology-pricing";
+
+const maintenance = technologyServices.find((service) => service.id === "maintenance");
 
 interface TechnologyServicesProps {
   title?: string;
-  description?: string;
 }
 
 export function TechnologyServices({
   title = "Layanan pembuatan, pembaruan, hingga perawatan website.",
-  description = "Pilih layanan sesuai kondisi website bisnismu saat ini, mulai dari membuat dari nol hingga merawat website yang sudah berjalan.",
 }: TechnologyServicesProps) {
   return (
     <section id="explore" className="tech-services-section page-container section-space" aria-labelledby="tech-services-heading">
@@ -15,7 +16,6 @@ export function TechnologyServices({
         <h2 id="tech-services-heading" className="display">
           {title}
         </h2>
-        <p>{description}</p>
       </div>
 
       <div className="tech-bento-grid">
@@ -119,7 +119,7 @@ export function TechnologyServices({
         <article id="maintenance" className="tech-bento-card" data-reveal>
           <div className="tech-bento-card-header">
             <IconBadge name="wrench" tone="technology" />
-            <span className="tech-bento-price">Mulai Rp500rb / bln*</span>
+            {maintenance && <span className="tech-bento-price">{maintenance.priceDisplay}*</span>}
           </div>
 
           <div className="tech-bento-body">

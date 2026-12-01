@@ -26,29 +26,26 @@ export function TechnologyStack({
   return (
     <section className="tech-stack-section" aria-labelledby="tech-stack-heading">
       <div className="page-container">
-        <div className="tech-stack-layout">
-          <h2 id="tech-stack-heading" className="tech-stack-heading">
-            {title}
-          </h2>
+        <h2 id="tech-stack-heading" className="sr-only">
+          {title}
+        </h2>
 
-          <ul className="tech-stack-grid" aria-label="Daftar teknologi modern">
-            {verifiedTechStack.map((tech) => (
-              <li key={tech.name} className="tech-marquee-item">
-                <span className="tech-logo-box">
-                  <Image
-                    src={tech.logo}
-                    alt=""
-                    width={22}
-                    height={22}
-                    className="tech-logo-img"
-                    loading="eager"
-                  />
-                </span>
-                <span className="tech-logo-label">{tech.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="tech-stack-grid" aria-label="Daftar teknologi modern">
+          {verifiedTechStack.map((tech) => (
+            <li key={tech.name} className="tech-marquee-item">
+              <span className="tech-logo-box">
+                <Image
+                  src={tech.logo}
+                  alt={tech.name}
+                  width={28}
+                  height={28}
+                  className="tech-logo-img"
+                  loading="eager"
+                />
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

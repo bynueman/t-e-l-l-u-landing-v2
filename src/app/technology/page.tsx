@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Icon } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/public-icon";
 import { HomeMotion } from "@/components/home/home-motion";
 import { TechnologyHero } from "@/components/technology/technology-hero";
 import { TechnologyStack } from "@/components/technology/technology-stack";
@@ -30,23 +30,13 @@ export default function Technology() {
   return (
     <main className="tech-page ecosystem-technology">
       <HomeMotion>
-        {/* 01. Technology Hero with Automatic Portfolio Slideshow */}
-        <TechnologyHero
-          title={c.title}
-          description={c.description}
-        />
+        <TechnologyHero copy={c.hero} />
 
         {/* 02. Technology Stack Marquee */}
         <TechnologyStack title={c.stackTitle} />
 
         {/* 03. Services Overview (Bento Grid: Pembuatan Website Baru, Revamp, Domain & Hosting, Perawatan) */}
-        <TechnologyServices
-          title={c.servicesTitle}
-          description="Pilih layanan sesuai kondisi website bisnismu saat ini, mulai dari membuat dari nol hingga merawat website yang sudah berjalan."
-        />
-
-        {/* 04. Website Development Capabilities (Types & Practical Benefits) */}
-        <TechnologyCapabilities title={c.capabilitiesTitle} />
+        <TechnologyServices title={c.servicesTitle} />
 
         {/* 05. Selected Projects / Live Portfolio */}
         <section id="selected-work" className="tech-work section-space" aria-labelledby="tech-work-heading">
@@ -74,15 +64,14 @@ export default function Technology() {
                       alt={`Tangkapan layar ${project.name}`}
                       width={480}
                       height={270}
-                      sizes="(max-width: 540px) 90vw, (max-width: 900px) 43vw, 21vw"
+                      sizes="(max-width: 540px) 90vw, (max-width: 768px) 43vw, (max-width: 1024px) 30vw, 18vw"
                     />
                     <div>
-                      <p className="eyebrow">{project.category}</p>
+                      <p className="tech-project-category">{project.category}</p>
                       <h4>
                         {project.name}
-                        <Icon name="external" size={13} className="inline ml-1 text-muted group-hover:text-foreground" />
+                        <Icon name="external" size={16} className="inline ml-1 text-muted group-hover:text-foreground" />
                       </h4>
-                      <p>{project.description}</p>
                     </div>
                   </a>
                 ))}
@@ -90,6 +79,8 @@ export default function Technology() {
             </div>
           </div>
         </section>
+
+        <TechnologyCapabilities title={c.capabilitiesTitle} />
 
         {/* 06. Website Pricing & Package Comparison */}
         <TechnologyPricingSection title={c.packagesTitle} />
@@ -107,6 +98,8 @@ export default function Technology() {
         <TechnologyCta
           title={c.contactTitle}
           description={c.contactDescription}
+          whatsappLabel={c.contactWhatsApp}
+          estimatorLabel={c.hero.estimator}
         />
       </HomeMotion>
     </main>

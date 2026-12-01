@@ -6,7 +6,7 @@ export const searchDestinations = [
   { label: "Domain Services", href: "/technology#domain", phrases: ["beli domain", "nama domain", "domain name", "siapkan domain"], keywords: ["domain", "hosting"] },
   { label: "Social Media Management", href: "/creative#social-media", phrases: ["kelola instagram", "mengelola instagram", "social media", "media sosial", "kelola media sosial"], keywords: ["instagram", "sosmed", "tiktok", "sosial"] },
   { label: "Creative Agency", href: "/creative#creative-agency", phrases: ["bikin konten", "buat konten", "creative agency", "desain brand", "jasa branding"], keywords: ["konten", "content", "branding", "desain", "design", "kreatif"] },
-  { label: "SaaS Products", href: "/business#products", phrases: ["aplikasi bisnis", "business software", "saas product", "sistem bisnis", "sistem pencatatan", "pencatatan bisnis", "software bisnis"], keywords: ["saas", "software", "aplikasi", "app", "produk", "sistem", "pencatatan", "operasional"] },
+  { label: "SaaS Products", href: "/business#products", phrases: ["aplikasi bisnis", "business software", "saas product", "sistem bisnis", "sistem pencatatan", "pencatatan bisnis", "software bisnis", "sistem manajemen bisnis"], keywords: ["saas", "software", "aplikasi", "app", "produk", "sistem", "pencatatan", "operasional"] },
   { label: "Tentang TELLU", href: "/#tentang", phrases: ["apa itu tellu", "about tellu", "tentang tellu"], keywords: ["tellu", "about", "tentang"] },
 ] as const;
 

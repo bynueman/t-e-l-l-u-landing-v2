@@ -36,7 +36,7 @@ function renderInlineContent(nodes: StructuredNode[] | undefined, keyPrefix: str
                 href={href}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer nofollow" : undefined}
-                className="font-semibold text-[#a44a00] underline underline-offset-4 hover:text-[#20211f]"
+                className="rounded bg-[#fff3e8] px-1.5 py-0.5 font-semibold text-[#9a3f00] transition-colors hover:bg-[#ffe4cc] hover:text-[#20211f]"
               >
                 {content}
               </a>
@@ -139,7 +139,7 @@ function renderBlockNode(
 
     case "table":
       return (
-        <div key={key} className="my-6 overflow-x-auto rounded-xl border border-line bg-white">
+        <div key={key} tabIndex={0} role="region" aria-label="Tabel artikel" className="my-6 overflow-x-auto rounded-xl border border-line bg-white">
           <table className="w-full border-collapse text-sm">
             <tbody>
               {node.content?.map((row, rIdx) => (
@@ -181,7 +181,7 @@ export function StructuredArticleRenderer({
   accentBorderClass?: string;
 }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 [overflow-wrap:anywhere]">
       {document.content.map((node, index) => renderBlockNode(node, index, accentBorderClass))}
     </div>
   );
