@@ -218,7 +218,7 @@ function ProjectPreview({ initialSelected = technologyProjects[0].id }: { initia
             <iframe
               key={`${project.id}-${revision}`}
               src={project.previewUrl ?? project.url}
-              title={`${copy.preview}: ${project.name}`}
+              title={project.previewTitle ?? `${copy.preview}: ${project.name}`}
               loading="lazy"
               referrerPolicy="no-referrer"
               sandbox={

@@ -101,6 +101,7 @@ export const portfolio = {
     }
   },
   "uniprimeDescription": "Website company profile PT Unity Prime Indonesia yang menampilkan solusi perlindungan aus untuk industri, termasuk material hardfacing dan pelat tahan aus, serta profil perusahaan yang dapat diunduh.",
+  "haenaDescription": "Website rekrutmen internasional PT Haena Duta Cemerlang yang mengintegrasikan informasi lowongan kerja luar negeri, pencarian berdasarkan negara dan bidang keahlian, CV Studio, serta akses portal kandidat.",
   "carousel": "slideshow",
   "slide": "slide",
   "previous": "Proyek sebelumnya",

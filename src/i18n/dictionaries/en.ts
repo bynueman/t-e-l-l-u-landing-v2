@@ -102,6 +102,7 @@ export const portfolio = {
     }
   },
   "uniprimeDescription": "PT Unity Prime Indonesia’s company profile website presents industrial wear protection solutions, including hardfacing materials and wear plates, and offers a downloadable company profile.",
+  "haenaDescription": "An international recruitment website for PT Haena Duta Cemerlang, integrating overseas job listings, country and skill-based search, CV Studio, and access to the candidate portal.",
   "carousel": "carousel",
   "slide": "slide",
   "previous": "Previous project",
