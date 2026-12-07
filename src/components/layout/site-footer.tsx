@@ -188,6 +188,7 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <TelluMagneticWordmark />
         <div className="footer-utility">
           <small>© {new Date().getUTCFullYear()} TELLU</small>
           <nav className="footer-legal" aria-label={copy.legalNavigation}>
@@ -199,7 +200,6 @@ export function SiteFooter() {
             </Link>
           </nav>
         </div>
-        <TelluMagneticWordmark />
       </div>
     </footer>
   );

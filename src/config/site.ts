@@ -1,3 +1,5 @@
+const businessEmail = "business@tellu.co.id";
+
 export const contactConfig = {
   whatsapp: {
     number: "628158819099",
@@ -11,8 +13,8 @@ export const contactConfig = {
     defaultMessage: "Halo TELLU, saya ingin berkonsultasi mengenai kebutuhan digital bisnis saya.",
   },
   email: {
-    address: "info@tellu.co",
-    url: "mailto:info@tellu.co",
+    address: businessEmail,
+    url: `mailto:${businessEmail}`,
   },
   instagram: {
     handle: "@tellu.co",

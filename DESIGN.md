@@ -57,4 +57,4 @@ Brand sources and usage terms are in the [Instagram Brand Resource Center](https
 - Primary site copy is natural, confident, approachable Indonesian (`"kamu"` in product/service UI, consistent editorial voice in Blog).
 - Keep approved terminology consistent: `Technology`, `Creative`, `Business`, `Portfolio`, `Blog`, `Demo Website`.
 - Never fabricate client counts, testimonials, awards, SEO/Lighthouse guarantees, unverified SaaS features, or office street addresses.
-- Verified contact channels (`src/config/site.ts`): `+62 815-8819-099`, `info@tellu.co`, `@tellu.co`, `Yogyakarta, Indonesia`.
+- Verified contact channels (`src/config/site.ts`): `+62 815-8819-099`, `business@tellu.co.id`, `@tellu.co`, `Yogyakarta, Indonesia`.

@@ -39,7 +39,7 @@ Pertahankan penulisan resmi berikut secara konsisten:
 - Ekosistem: `Technology`, `Creative`, `Business`
 - Navigasi utama: `Beranda`, `Layanan`, `Portfolio`, `Blog`, `Tentang`, `Hubungi Kami`
 - Istilah fitur: `Demo Website`, `Smart Search`, `Starter`, `Business`, `Enterprise`, `Custom Solution`
-- Kontak terverifikasi (`src/config/site.ts`): `+62 815-8819-099`, `info@tellu.co`, `@tellu.co`, `Yogyakarta, Indonesia`
+- Kontak terverifikasi (`src/config/site.ts`): `+62 815-8819-099`, `business@tellu.co.id`, `@tellu.co`, `Yogyakarta, Indonesia`
 
 ---
 

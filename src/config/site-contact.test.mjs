@@ -7,8 +7,8 @@ test("contactConfig has verified official TELLU contact information", () => {
   assert.equal(contactConfig.whatsapp.url, "https://wa.me/628158819099");
   assert.equal(contactConfig.whatsapp.number, "628158819099");
 
-  assert.equal(contactConfig.email.address, "info@tellu.co");
-  assert.equal(contactConfig.email.url, "mailto:info@tellu.co");
+  assert.equal(contactConfig.email.address, "business@tellu.co.id");
+  assert.equal(contactConfig.email.url, "mailto:business@tellu.co.id");
 
   assert.equal(contactConfig.instagram.handle, "@tellu.co");
   assert.equal(contactConfig.instagram.url, "https://www.instagram.com/tellu.co/");
