@@ -9,6 +9,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Icon } from "@/components/ui/public-icon";
 import { SocialGlyph } from "@/components/ui/social-glyph";
+import { legalConfig } from "@/config/legal";
 import { contactConfig } from "@/config/site";
 import { footer as copy, shared } from "@/i18n/dictionaries/id";
 import { TelluMagneticWordmark } from "./tellu-magnetic-wordmark";
@@ -189,6 +190,14 @@ export function SiteFooter() {
 
         <div className="footer-utility">
           <small>© {new Date().getUTCFullYear()} TELLU</small>
+          <nav className="footer-legal" aria-label={copy.legalNavigation}>
+            <Link href={legalConfig.privacyPath} aria-current={pathname === legalConfig.privacyPath ? "page" : undefined}>
+              {copy.privacyPolicy}
+            </Link>
+            <Link href={legalConfig.deletionPath} aria-current={pathname === legalConfig.deletionPath ? "page" : undefined}>
+              {copy.dataDeletion}
+            </Link>
+          </nav>
         </div>
         <TelluMagneticWordmark />
       </div>

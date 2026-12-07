@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { legalConfig } from "@/config/legal";
 import { getAllPublicBlogPosts } from "@/lib/blog";
 import { siteUrl } from "@/config/site";
 
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/creative`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/business`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/blog`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${base}${legalConfig.privacyPath}` },
+    { url: `${base}${legalConfig.deletionPath}` },
   ];
 
   const publishedPosts = getAllPublicBlogPosts().map((post) => ({

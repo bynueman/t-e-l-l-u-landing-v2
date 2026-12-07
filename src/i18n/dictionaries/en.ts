@@ -78,7 +78,37 @@ export const footer = {
   "emailCopyFailed": "Couldn’t copy. Copy the email address manually.",
   "whatsapp": "Chat with TELLU on WhatsApp",
   "instagram": "TELLU on Instagram",
+  "legalNavigation": "Legal documents",
+  "privacyPolicy": "Privacy Policy",
+  "dataDeletion": "Data Deletion",
 } satisfies Dictionary["footer"];
+
+export const legal = {
+  breadcrumb: "Breadcrumb",
+  category: "Legal",
+  eyebrow: "Legal & Privacy",
+  contents: "On this page",
+  privacy: {
+    title: "WhatsApp Service Privacy Policy",
+    description: "Learn how TELLU handles personal data in its WhatsApp customer service and how to request access, correction, restriction, or deletion.",
+    received: "1. Data we receive",
+    purposes: "2. How we use data",
+    sharing: "3. Data access and sharing",
+    retention: "4. Data retention and deletion",
+    rights: "5. Your rights and how to contact us",
+    whatsappPolicy: "WhatsApp Privacy Policy",
+    deletionLink: "how to request data deletion",
+  },
+  deletion: {
+    title: "WhatsApp Data Deletion",
+    description: "How to request deletion of personal data TELLU manages through WhatsApp customer service, including the steps, verification, and scope.",
+    request: "How to submit a request",
+    processing: "After we receive your request",
+    scope: "Scope of deletion",
+    action: "Request Data Deletion",
+    privacyLink: "TELLU WhatsApp Service Privacy Policy",
+  },
+} satisfies Dictionary["legal"];
 
 export const portfolio = {
   "navigation": {

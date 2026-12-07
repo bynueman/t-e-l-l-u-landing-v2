@@ -77,6 +77,36 @@ export const footer = {
   "emailCopyFailed": "Gagal menyalin. Salin alamat email secara manual.",
   "whatsapp": "Chat dengan TELLU di WhatsApp",
   "instagram": "TELLU di Instagram",
+  "legalNavigation": "Dokumen legal",
+  "privacyPolicy": "Kebijakan Privasi",
+  "dataDeletion": "Penghapusan Data",
+} as const;
+
+export const legal = {
+  breadcrumb: "Jejak halaman",
+  category: "Legal",
+  eyebrow: "Legal & Privacy",
+  contents: "Daftar isi",
+  privacy: {
+    title: "Kebijakan Privasi Layanan WhatsApp",
+    description: "Ketahui cara TELLU menangani data pribadi dalam layanan pelanggan WhatsApp serta cara meminta akses, koreksi, pembatasan, atau penghapusan data.",
+    received: "1. Data yang kami terima",
+    purposes: "2. Tujuan penggunaan",
+    sharing: "3. Akses dan pembagian data",
+    retention: "4. Penyimpanan dan penghapusan",
+    rights: "5. Hak dan kontak Anda",
+    whatsappPolicy: "Kebijakan Privasi WhatsApp",
+    deletionLink: "cara meminta penghapusan data",
+  },
+  deletion: {
+    title: "Penghapusan Data WhatsApp",
+    description: "Cara meminta penghapusan data pribadi yang dikelola TELLU melalui layanan pelanggan WhatsApp, termasuk langkah, verifikasi, dan cakupan penghapusan.",
+    request: "Cara mengajukan permintaan",
+    processing: "Setelah permintaan kami terima",
+    scope: "Cakupan penghapusan",
+    action: "Ajukan Penghapusan Data",
+    privacyLink: "Kebijakan Privasi Layanan WhatsApp TELLU",
+  },
 } as const;
 
 export const portfolio = {
