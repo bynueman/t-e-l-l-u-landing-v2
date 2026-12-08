@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { BlogLinkPending } from "./blog-link-pending";
 import { Logo } from "./logo";
 import { NavServicesMenu } from "./nav-services-menu";
 import { NavWorkMenu } from "./nav-work-menu";
@@ -358,6 +359,7 @@ function HeaderContent({ pathname }: { pathname: string }) {
             }`}
           >
             <span>{copy.blog}</span>
+            <BlogLinkPending />
           </Link>
 
           {/* 5. Tentang */}

@@ -3,6 +3,7 @@
 import { useId, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useIntroAwareGSAP } from "@/components/layout/use-intro-aware-gsap";
 import { deformPixel, pixelFills } from "@/lib/hero-grid";
 
 gsap.registerPlugin(useGSAP);
@@ -12,7 +13,7 @@ export function HeroPixelGrid() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const id = useId();
 
-  useGSAP(() => {
+  useIntroAwareGSAP(() => {
     if (!scope.current || !canvas.current) return;
     const layer: HTMLDivElement = scope.current;
     const hero: HTMLElement = layer.closest<HTMLElement>("#hero")!;
@@ -190,7 +191,7 @@ export function HeroPixelGrid() {
       };
     });
     return () => media.revert();
-  }, { scope });
+  }, scope);
 
   return <div ref={scope} className="hero-pixel-grid" aria-hidden="true" data-active="false">
     <svg className="pixel-static" width="100%" height="100%">

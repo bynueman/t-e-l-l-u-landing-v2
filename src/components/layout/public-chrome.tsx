@@ -17,11 +17,13 @@ export function PublicChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <TelluBrandPreloader />
-      <SearchProvider>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </SearchProvider>
+      <div id="tellu-intro-content" className="tellu-intro-content" suppressHydrationWarning>
+        <SearchProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </SearchProvider>
+      </div>
     </>
   );
 }

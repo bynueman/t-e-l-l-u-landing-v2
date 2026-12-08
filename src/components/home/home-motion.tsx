@@ -4,6 +4,7 @@ import { createContext, useContext, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useIntroAwareGSAP } from "@/components/layout/use-intro-aware-gsap";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const MotionPaused = createContext(false);
@@ -14,19 +15,23 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
 
   useGSAP(() => {
     const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      if (!scope.current?.querySelector("#hero")) return;
+      gsap.timeline({ defaults: { ease: "power3.out", duration: 0.7, clearProps: "transform,opacity" } })
+        .from(".hero-copy", { opacity: 0, y: 16 }, 0.1)
+        .from(".hero-search-zone", { opacity: 0, y: 16, duration: 0.75 }, 0.2);
+    });
+    return () => media.revert();
+  }, { scope });
+
+  useIntroAwareGSAP(() => {
+    const media = gsap.matchMedia();
     media.add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 900px)" }, context => {
       if (!context.conditions?.motion) return;
       const desktop = context.conditions.desktop;
       const root = scope.current;
       if (!root) return;
       root.dataset.motionReady = "true";
-
-      // Hero copy entrance
-      if (root.querySelector("#hero")) {
-        gsap.timeline({ defaults: { ease: "power3.out", duration: 0.7, clearProps: "transform,opacity" } })
-          .from(".hero-copy", { opacity: 0, y: 16 }, 0.1)
-          .from(".hero-search-zone", { opacity: 0, y: 16, duration: 0.75 }, 0.2);
-      }
 
       const about = root.querySelector<HTMLElement>(".home-intro");
       const aboutHeader = about?.querySelector<HTMLElement>(".about-header");
@@ -152,7 +157,7 @@ export function HomeMotion({ children }: { children: React.ReactNode }) {
       };
     });
     return () => media.revert();
-  }, { scope });
+  }, scope);
 
   return (
     <MotionPaused.Provider value={false}>

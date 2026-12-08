@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useIntroAwareGSAP } from "./use-intro-aware-gsap";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,7 +19,7 @@ const letters = [
 export function TelluMagneticWordmark() {
   const container = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useIntroAwareGSAP(() => {
     const root = container.current;
     if (!root) return;
 
@@ -121,7 +122,7 @@ export function TelluMagneticWordmark() {
     });
 
     return () => media.revert();
-  }, { scope: container });
+  }, container);
 
   return (
     <div ref={container} className="footer-wordmark" aria-hidden="true">

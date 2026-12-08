@@ -145,6 +145,7 @@ export function HeroShowcaseProvider({
 
     function sync() {
       if (!active) return;
+      if (document.documentElement.dataset.telluIntro) return;
       const { searchInteracting, motionPaused: pausedGlobally } = flagsRef.current;
 
       if (reduced.matches) {
@@ -203,6 +204,7 @@ export function HeroShowcaseProvider({
     observer.observe(hero);
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
+    document.addEventListener("tellu:intro-finished", sync, { once: true });
     syncFnRef.current = sync;
     sync();
 
@@ -212,6 +214,7 @@ export function HeroShowcaseProvider({
       observer.disconnect();
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
+      document.removeEventListener("tellu:intro-finished", sync);
       syncFnRef.current = null;
     };
   }, [items, emit]);

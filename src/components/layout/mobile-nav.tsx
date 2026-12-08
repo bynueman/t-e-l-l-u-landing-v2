@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { shared as copy } from "@/i18n/dictionaries/id";
 import { DropdownIcon, ecosystemIcons, Icon, IconBadge } from "@/components/ui/public-icon";
+import { BlogLinkPending } from "./blog-link-pending";
 import { PortfolioMenu } from "./nav-work-menu";
 
 interface MobileNavProps {
@@ -159,8 +160,8 @@ export function MobileNav({ open, onClose, activePath }: MobileNavProps) {
         {/* 4. Blog */}
         <Link
           href="/blog"
-          onClick={onClose}
-          className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold transition-colors ${
+          onClick={activePath === "/blog" ? onClose : undefined}
+          className={`relative flex items-center justify-between rounded-2xl px-4 py-3 text-base font-bold transition-colors ${
             activePath?.startsWith("/blog")
               ? "bg-black/[0.04] text-foreground font-semibold"
               : "text-foreground hover:bg-black/[0.02]"
@@ -168,6 +169,7 @@ export function MobileNav({ open, onClose, activePath }: MobileNavProps) {
         >
           <span>Blog</span>
           <Icon name="arrow-right" size={16} className="text-muted/60" />
+          <BlogLinkPending />
         </Link>
 
         {/* 5. Tentang */}

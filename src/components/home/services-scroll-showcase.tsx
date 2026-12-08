@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useIntroAwareGSAP } from "@/components/layout/use-intro-aware-gsap";
 import { home as copy } from "@/i18n/dictionaries/id";
 import { ecosystemIcons, Icon } from "@/components/ui/public-icon";
 
@@ -18,7 +19,7 @@ export function ServicesScrollShowcase() {
   const progressBarRef = useRef<HTMLSpanElement>(null);
   const backdropMarkRef = useRef<HTMLSpanElement>(null);
 
-  useGSAP(
+  useIntroAwareGSAP(
     () => {
       const section = sectionRef.current;
       if (!section) return;
@@ -294,7 +295,7 @@ export function ServicesScrollShowcase() {
 
       return () => media.revert();
     },
-    { scope: sectionRef }
+    sectionRef
   );
 
   return (
