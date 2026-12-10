@@ -142,6 +142,8 @@ export const portfolio = {
   "desktop": "Lihat tampilan desktop",
   "mobile": "Lihat tampilan mobile",
   "original": "Buka website asli",
+  "fullscreen": "Layar penuh",
+  "exitFullscreen": "Keluar dari layar penuh",
   "reload": "Muat ulang",
   "preview": "Tampilan proyek",
   "screenshot": "Tangkapan layar website",

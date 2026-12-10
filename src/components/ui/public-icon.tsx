@@ -4,6 +4,8 @@ import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ArrowsClockwise";
+import { ArrowsInSimpleIcon } from "@phosphor-icons/react/dist/ssr/ArrowsInSimple";
+import { ArrowsOutSimpleIcon } from "@phosphor-icons/react/dist/ssr/ArrowsOutSimple";
 import { BrowserIcon } from "@phosphor-icons/react/dist/ssr/Browser";
 import { CalculatorIcon } from "@phosphor-icons/react/dist/ssr/Calculator";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
@@ -57,6 +59,8 @@ const artwork = {
   lock: LockSimpleIcon,
   mail: EnvelopeSimpleIcon,
   "map-pin": MapPinIcon,
+  maximize: ArrowsOutSimpleIcon,
+  minimize: ArrowsInSimpleIcon,
   menu: ListIcon,
   message: ChatTextIcon,
   palette: PenNibIcon,

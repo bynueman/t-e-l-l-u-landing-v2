@@ -568,6 +568,70 @@
   color: #ffffff;
 }
 
+.tech-preview-dialog:not([open]) {
+  display: block;
+  position: static;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.tech-preview-dialog[open] {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+html:has(.tech-preview-dialog[open]) {
+  overflow: hidden;
+}
+
+.tech-preview-dialog[open] .tech-preview-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+  background: var(--background);
+}
+
+.tech-preview-dialog[open] .tech-preview-tools {
+  flex: none;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tech-preview-dialog[open] .tech-browser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  max-width: none;
+}
+
+.tech-preview-dialog[open] .tech-address {
+  flex: none;
+}
+
+.tech-preview-tools .tech-preview-fullscreen {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.tech-preview-fullscreen:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 .tech-browser {
   overflow: hidden;
   width: 100%;
@@ -617,12 +681,42 @@
   font-size: 0.72rem;
 }
 
-.tech-browser iframe {
-  display: block;
-  border: 0;
+.tech-live-viewport {
+  display: grid;
   width: 100%;
-  height: 600px;
-  background: #ffffff;
+  place-items: center;
+  overflow: clip;
+}
+
+.tech-preview-dialog[open] .tech-live-viewport {
+  flex: 1;
+  min-height: 0;
+  background: var(--background-subtle);
+}
+
+.tech-live-fit {
+  position: relative;
+}
+
+.tech-live-scale {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: top left;
+}
+
+.tech-live-scale iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--surface);
+}
+
+.tech-browser:has(.tech-live-viewport) .browser-domain {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tech-cover img {

@@ -143,6 +143,8 @@ export const portfolio = {
   "desktop": "Desktop view",
   "mobile": "Mobile view",
   "original": "Open original website",
+  "fullscreen": "Fullscreen",
+  "exitFullscreen": "Exit fullscreen",
   "reload": "Refresh",
   "preview": "Project preview",
   "screenshot": "Website screenshot",
